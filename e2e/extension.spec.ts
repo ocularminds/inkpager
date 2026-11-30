@@ -41,7 +41,7 @@ test('extension: side panel capture and queued capture reach Firestore', async (
     step('sign in');
     await page.getByRole('button', { name: 'SIGN IN' }).click();
     await expect(page.getByText('NO NEW MSGS').or(page.locator('#error:not(:empty)'))).toBeVisible({ timeout: 20_000 });
-    step(`after sign-in: error="${(await page.locator('#error').textContent().catch(() => '')) ?? ''}"`);
+    step(`after sign-in: error="${(await page.locator('#error').textContent({ timeout: 1_000 }).catch(() => '')) ?? ''}"`);
     await expect(page.getByText('NO NEW MSGS')).toBeVisible({ timeout: 20_000 });
     step('signed in');
 
