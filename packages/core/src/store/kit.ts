@@ -38,6 +38,7 @@ export interface FirestoreKit {
   query(db: unknown, path: string, ...constraints: unknown[]): unknown;
   where(field: string, op: WhereOp, value: unknown): unknown;
   limit(n: number): unknown;
+  orderBy(field: string, dir: 'asc' | 'desc'): unknown;
   watchQuery(q: unknown, next: (s: QuerySnap) => void, error?: (e: Error) => void): Unsubscribe;
   watchDoc(ref: unknown, next: (s: DocSnap) => void, error?: (e: Error) => void): Unsubscribe;
   getDoc(ref: unknown): Promise<DocSnap>;

@@ -221,6 +221,9 @@ importers:
       '@react-native-firebase/app':
         specifier: ^27.2.0
         version: 27.2.0(@expo/dom-webview@58.0.2)(@expo/log-box@58.0.15)(@expo/metro-runtime@58.0.17)(@types/react@19.3.3)(expo-router@58.0.33)(expo@58.1.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.3)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)(supports-color@7.2.0)(typescript@6.0.3)
+      '@react-native-firebase/app-check':
+        specifier: ^27.2.0
+        version: 27.2.0(@expo/dom-webview@58.0.2)(@expo/log-box@58.0.15)(@expo/metro-runtime@58.0.17)(@react-native-firebase/app@27.2.0(@expo/dom-webview@58.0.2)(@expo/log-box@58.0.15)(@expo/metro-runtime@58.0.17)(@types/react@19.3.3)(expo-router@58.0.33)(expo@58.1.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.3)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)(supports-color@7.2.0)(typescript@6.0.3))(expo-router@58.0.33)(expo@58.1.0)(typescript@6.0.3)
       '@react-native-firebase/auth':
         specifier: ^27.2.0
         version: 27.2.0(@expo/dom-webview@58.0.2)(@expo/log-box@58.0.15)(@expo/metro-runtime@58.0.17)(@react-native-firebase/app@27.2.0(@expo/dom-webview@58.0.2)(@expo/log-box@58.0.15)(@expo/metro-runtime@58.0.17)(@types/react@19.3.3)(expo-router@58.0.33)(expo@58.1.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.3)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)(supports-color@7.2.0)(typescript@6.0.3))(expo-router@58.0.33)(expo@58.1.0)(typescript@6.0.3)
@@ -297,6 +300,22 @@ importers:
       workbox-build:
         specifier: ^7.4.1
         version: 7.4.1(supports-color@7.2.0)
+
+  evals:
+    dependencies:
+      '@inkpager/core':
+        specifier: workspace:*
+        version: link:../packages/core
+      firebase:
+        specifier: ^13.4.0
+        version: 13.4.0(@types/react@19.3.3)(react@19.3.0)(supports-color@7.2.0)
+    devDependencies:
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
 
   firebase:
     devDependencies:
@@ -2583,6 +2602,15 @@ packages:
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
     peerDependenciesMeta:
       '@types/react':
+        optional: true
+
+  '@react-native-firebase/app-check@27.2.0':
+    resolution: {integrity: sha512-mMBvGCJpQo2ULLBrsO7IxoLnBRSLHNYan/sCQ7t30U1ssueYoOR+RfKApKlyM+FBha6zrpWEdkiuo9Mcxxrlvg==}
+    peerDependencies:
+      '@react-native-firebase/app': 27.2.0
+      expo: '>=47.0.0'
+    peerDependenciesMeta:
+      expo:
         optional: true
 
   '@react-native-firebase/app@27.2.0':
@@ -10423,6 +10451,18 @@ snapshots:
       react: 19.3.0
     optionalDependencies:
       '@types/react': 19.3.3
+
+  '@react-native-firebase/app-check@27.2.0(@expo/dom-webview@58.0.2)(@expo/log-box@58.0.15)(@expo/metro-runtime@58.0.17)(@react-native-firebase/app@27.2.0(@expo/dom-webview@58.0.2)(@expo/log-box@58.0.15)(@expo/metro-runtime@58.0.17)(@types/react@19.3.3)(expo-router@58.0.33)(expo@58.1.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.3)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)(supports-color@7.2.0)(typescript@6.0.3))(expo-router@58.0.33)(expo@58.1.0)(typescript@6.0.3)':
+    dependencies:
+      '@react-native-firebase/app': 27.2.0(@expo/dom-webview@58.0.2)(@expo/log-box@58.0.15)(@expo/metro-runtime@58.0.17)(@types/react@19.3.3)(expo-router@58.0.33)(expo@58.1.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.3)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)(supports-color@7.2.0)(typescript@6.0.3)
+    optionalDependencies:
+      expo: 58.1.0(@babel/core@7.29.16(supports-color@7.2.0))(@expo/dom-webview@58.0.2)(@expo/log-box@58.0.15)(@expo/metro-runtime@58.0.17)(expo-router@58.0.33)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.14.0(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(react-native@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.3)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)(supports-color@7.2.0))(react-native@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.3)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)(supports-color@7.2.0)(typescript@6.0.3)
+    transitivePeerDependencies:
+      - '@expo/dom-webview'
+      - '@expo/log-box'
+      - '@expo/metro-runtime'
+      - expo-router
+      - typescript
 
   '@react-native-firebase/app@27.2.0(@expo/dom-webview@58.0.2)(@expo/log-box@58.0.15)(@expo/metro-runtime@58.0.17)(@types/react@19.3.3)(expo-router@58.0.33)(expo@58.1.0)(react-native@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.3)(react@19.3.0)(supports-color@7.2.0))(react@19.3.0)(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:

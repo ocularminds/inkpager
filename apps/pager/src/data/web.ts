@@ -1,4 +1,5 @@
 import { initInkPager, type InkPagerFirebase } from '@inkpager/core/firebase';
+import { initWebAppCheck } from '../security/appcheck';
 
 let instance: InkPagerFirebase | null = null;
 
@@ -18,6 +19,6 @@ export function web(): InkPagerFirebase {
         projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
         appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
         messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-      });
+      }, { onApp: (app) => initWebAppCheck(app, false) });
   return instance;
 }

@@ -1,0 +1,9 @@
+{
+  "name": "@inkpager/evals",
+  "private": true,
+  "type": "module",
+  "description": "Labelled AI eval cases run through the real Firebase AI Logic path (TransportEngine + transport).",
+  "scripts": { "run": "vitest run --config vitest.config.ts" },
+  "dependencies": { "@inkpager/core": "workspace:*", "firebase": "^13.4.0" },
+  "devDependencies": { "vitest": "^5.1.2", "typescript": "^7.0.2" }
+}

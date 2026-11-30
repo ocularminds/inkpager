@@ -92,6 +92,7 @@ export const queries = {
   openEntries: (db: Db) => [db.kit.where('status', '==', 'open')],
   activePages: (db: Db) => [db.kit.where('state', 'in', ['new', 'delivered', 'snoozed'])],
   feedbackPages: (db: Db) => [db.kit.where('feedback', 'in', ['should_not_page', 'should_page']), db.kit.limit(10)],
+  recentPages: (db: Db, n = 50) => [db.kit.orderBy('createdAt', 'desc'), db.kit.limit(n)],
   pendingAi: (db: Db) => [db.kit.where('ai.state', 'in', ['pending', 'leased'])],
   all: () => [] as unknown[],
 };

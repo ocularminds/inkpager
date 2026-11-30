@@ -23,3 +23,5 @@ InkPager is a calm, pager-style PIM. Read `docs/brief.md`, `docs/design.md`, `do
 - Emulators need Java 21: `export JAVA_HOME=/opt/homebrew/opt/openjdk@21`.
 - Checks: `pnpm typecheck && pnpm test`, `pnpm test:rules`, `pnpm --filter @inkpager/functions test:emu`, Playwright e2e
   (`npx playwright test`, `npx playwright test -c playwright.prod.config.ts` + `node e2e/cleanup.mjs`).
+- AI evals: `pnpm --filter @inkpager/evals run` (real model calls; thresholds from brief §10). CI: `.github/workflows/ci.yml`
+  (unit, rules, emulator, web e2e); `.github/workflows/evals.yml` is manual and needs `EXPO_PUBLIC_FIREBASE_*` repo secrets.

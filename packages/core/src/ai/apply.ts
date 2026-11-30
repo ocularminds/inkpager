@@ -3,7 +3,7 @@ import type { Settings } from '../model/settings.js';
 import type { Signal } from '../model/signal.js';
 import type { Rule } from '../model/rule.js';
 import type { KnownContact } from '../parse/capture.js';
-import { formatHHMM, startOfLocalDay, zonedParts } from '../time/zoned.js';
+import { formatHHMM, startOfLocalDay, tzOffsetMinutes, zonedParts } from '../time/zoned.js';
 import type { CaptureAiOutput } from './spec.js';
 
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -16,10 +16,18 @@ const ymd = (ms: number, tz: string) => {
  * Date grounding shared by all prompts: small models mis-compute weekdays, so the prompt lists the next
  * 14 local dates explicitly (found in the S8 spike: "Tuesday" resolved to a Wednesday).
  */
+/** Local ISO 8601 with offset, e.g. 2026-11-30T10:00:00+01:00 (models resolve "in 2 hours" from local time). */
+export function localIso(ms: number, tz: string): string {
+  const z = zonedParts(ms, tz);
+  const off = tzOffsetMinutes(ms, tz);
+  const p = (n: number) => String(Math.abs(n)).padStart(2, '0');
+  return `${z.year}-${p(z.month)}-${p(z.day)}T${p(z.hour)}:${p(z.minute)}:${p(z.second)}${off < 0 ? '-' : '+'}${p(Math.trunc(off / 60))}:${p(off % 60)}`;
+}
+
 export function groundingVars(now: number, tz: string): Record<string, string> {
   const day0 = startOfLocalDay(now, tz);
   const days = Array.from({ length: 14 }, (_, i) => ymd(day0 + i * 86_400_000 + 3 * 3_600_000, tz)); // +3h: DST-safe
-  return { now: new Date(now).toISOString(), tz, today: days[0]!, calendar: days.map((d, i) => `${d}${i === 0 ? ' (today)' : i === 1 ? ' (tomorrow)' : ''}`).join('\n') };
+  return { now: localIso(now, tz), tz, today: days[0]!, calendar: days.map((d, i) => `${d}${i === 0 ? ' (today)' : i === 1 ? ' (tomorrow)' : ''}`).join('\n') };
 }
 
 /** Build template variables for parseCapture. */

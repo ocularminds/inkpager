@@ -63,7 +63,7 @@ const dev = (id: string, buzzAt: Device['buzzAt'], aiWorker = false, onDeviceAi 
   id, createdAt: 0, updatedAt: 0, rev: 0, label: id, roles: ['pocket'], platform: 'android', fcmToken: `tok-${id}`,
   aiWorker, capabilities: { onDeviceAi, eink: !onDeviceAi, background: true }, buzzAt, lastSeen: NOW,
 });
-const aiDone = (s: Signal, result: TriageResult): Signal => ({ ...s, result, ai: { ...s.ai, state: 'done', mode: 'cloud', model: 'gemini', specVersion: 'triageSignal.v2' } });
+const aiDone = (s: Signal, result: TriageResult): Signal => ({ ...s, result, ai: { ...s.ai, state: 'done', mode: 'cloud', model: 'gemini', specVersion: 'triageSignal.v3' } });
 const result = (priority: TriageResult['priority']): TriageResult => ({ headline: 'Dana: prod down', priority, category: 'work', reason: 'Outage', actionable: true });
 
 let st: MemStore;

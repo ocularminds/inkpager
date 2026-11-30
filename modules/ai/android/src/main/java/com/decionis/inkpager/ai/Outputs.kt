@@ -5,7 +5,7 @@ import com.google.firebase.ai.annotations.Generable
 import com.google.firebase.ai.annotations.Guide
 import kotlinx.serialization.Serializable
 
-/** parseCapture.v2 — output of parseCapture. */
+/** parseCapture.v3 — output of parseCapture. */
 @Generable(description = "parseCapture")
 @Serializable
 data class CaptureOutput(
@@ -22,7 +22,7 @@ data class CaptureOutput(
   companion object
 }
 
-/** triageSignal.v2 — output of triageSignal. */
+/** triageSignal.v3 — output of triageSignal. */
 @Generable(description = "triageSignal")
 @Serializable
 data class TriageOutput(

@@ -26,3 +26,4 @@ test-results/
 playwright-report/
 functions/deploy/
 !functions/.env
+evals/out/

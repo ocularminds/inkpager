@@ -40,6 +40,9 @@ export default function SettingsScreen() {
         </ButtonRow>
         <ButtonRow>
           <Button label="SAVE SETTINGS" onPress={() => actions.saveSettings(s)} />
+          <Button label="RULES" onPress={() => router.push('/rules')} />
+          <Button label="CONTACTS" onPress={() => router.push('/contacts')} />
+          <Button label="LOG" onPress={() => router.push('/log')} />
           <Button label="FEEDS" onPress={() => router.push('/feeds')} />
           {mirror.supported ? <Button label="MIRROR" onPress={() => router.push('/mirror')} /> : null}
           <Button label="AI SPIKE" onPress={() => router.push('/spike')} />

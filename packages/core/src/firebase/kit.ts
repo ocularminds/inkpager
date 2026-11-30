@@ -1,5 +1,5 @@
 import {
-  collection, doc, getDoc, limit, onSnapshot, query, runTransaction, setDoc, Timestamp, updateDoc, where,
+  collection, doc, getDoc, limit, onSnapshot, orderBy, query, runTransaction, setDoc, Timestamp, updateDoc, where,
   type DocumentReference, type Firestore, type Query, type QueryConstraint,
 } from 'firebase/firestore';
 import type { Db, DocSnap, FirestoreKit, QuerySnap, Tx } from '../store/kit.js';
@@ -13,6 +13,7 @@ export const webKit: FirestoreKit = {
   query: (db, path, ...c) => query(collection(db as Firestore, path), ...(c as QueryConstraint[])),
   where: (f, op, v) => where(f, op, v),
   limit: (n) => limit(n),
+  orderBy: (f, d) => orderBy(f, d),
   watchQuery: (q, next, error) => onSnapshot(q as Query, META, (s) => next(s as unknown as QuerySnap), error),
   watchDoc: (ref, next, error) => onSnapshot(ref as DocumentReference, META, (s) => next(s as unknown as DocSnap), error),
   getDoc: async (ref) => (await getDoc(ref as DocumentReference)) as unknown as DocSnap,

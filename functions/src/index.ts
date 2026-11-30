@@ -6,7 +6,7 @@ import { logger } from 'firebase-functions';
 import { Page, Signal, fallbackTriage } from '@inkpager/core';
 import { adminStore } from './store.js';
 import { AI_TIMEOUT_MS, digestPage, handlePageWrite, handleSignal, isVipSender } from './pipeline.js';
-import { defineString } from 'firebase-functions/params';
+import { defineBoolean, defineString } from 'firebase-functions/params';
 import { HttpsError, onCall, onRequest } from 'firebase-functions/v2/https';
 import { createFeedToken as issueFeedToken, revokeFeed as revoke, setCalendarFeeds as saveCalendarFeeds } from './feeds/tokens.js';
 import { ingest as ingestMail } from './feeds/ingest.js';
@@ -81,12 +81,15 @@ export const sweep = onSchedule({ schedule: 'every 1 minutes', region: REGION, t
 // ---------------------------------------------------------------------------------------------
 
 const EXTENSION_APP_IDS = defineString('EXTENSION_APP_IDS', { default: '', description: 'Comma-separated Firebase app ids allowed to mint App Check tokens (Chrome extension)' });
+/** Flip to true once every client ships App Check (handoff checklist); then callables reject unattested calls. */
+const ENFORCE_APP_CHECK = defineBoolean('ENFORCE_APP_CHECK', { default: false });
+const callOpts = { region: REGION, enforceAppCheck: ENFORCE_APP_CHECK };
 const uidOf = (auth: { uid: string } | undefined) => { if (!auth) throw new HttpsError('unauthenticated', 'sign in first'); return auth.uid; };
 
-export const createFeedToken = onCall({ region: REGION }, (req) => issueFeedToken(db, uidOf(req.auth), String(req.data?.kind ?? ''), String(req.data?.label ?? '')));
-export const revokeFeed = onCall({ region: REGION }, (req) => revoke(db, uidOf(req.auth), String(req.data?.feedId ?? '')));
-export const setCalendarFeeds = onCall({ region: REGION }, (req) => saveCalendarFeeds(db, uidOf(req.auth), req.data?.urls));
-export const mintAppCheckToken = onCall({ region: REGION }, (req) =>
+export const createFeedToken = onCall(callOpts, (req) => issueFeedToken(db, uidOf(req.auth), String(req.data?.kind ?? ''), String(req.data?.label ?? '')));
+export const revokeFeed = onCall(callOpts, (req) => revoke(db, uidOf(req.auth), String(req.data?.feedId ?? '')));
+export const setCalendarFeeds = onCall(callOpts, (req) => saveCalendarFeeds(db, uidOf(req.auth), req.data?.urls));
+export const mintAppCheckToken = onCall(callOpts, (req) =>
   mint(req.auth?.uid, req.data?.appId, EXTENSION_APP_IDS.value().split(',').map((s) => s.trim()).filter(Boolean)));
 
 /** Gmail Apps Script endpoint (integrations/gmail/script). */

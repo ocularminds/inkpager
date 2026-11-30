@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
+import type { Db } from '@inkpager/core/store';
 import { createTransport } from '../ai/transport';
 import { createDb } from '../data/db';
 import { auth } from '../session/auth';
@@ -15,7 +16,7 @@ import { startReminders } from './reminders';
 import { useStore } from './store';
 import { startWorker } from './worker';
 
-export interface Session { user: SessionUser; deviceId: string; stores: Stores; actions: Actions; eink: boolean }
+export interface Session { user: SessionUser; deviceId: string; stores: Stores; actions: Actions; eink: boolean; db: Db }
 
 const SessionCtx = createContext<Session | null>(null);
 const AuthCtx = createContext<{ user: SessionUser | null | undefined }>({ user: undefined });
@@ -51,7 +52,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       stops.push(startWorker(db, user.uid, id, stores, transport));
       stops.push(startReminders(db, user.uid, stores));
       stops.push(startPush(db, user.uid, id));
-      setSession({ user, deviceId: id, stores, actions: createActions(db, user.uid, id, stores), eink });
+      setSession({ user, deviceId: id, stores, actions: createActions(db, user.uid, id, stores), eink, db });
     })();
     return () => { stopped = true; stops.forEach((s) => s()); };
   }, [user?.uid]);

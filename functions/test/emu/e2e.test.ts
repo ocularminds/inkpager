@@ -74,7 +74,7 @@ describe('walking skeleton', () => {
       console.log('EVENTS', JSON.stringify(events), 'DOC', JSON.stringify((await getDoc(doc(fb.firestore, paths.coll(uid, 'entries'), e.id))).data()));
       throw err;
     });
-    expect(done).toMatchObject({ title: 'Call Alex about the invoice', headline: 'Call Alex re invoice', ai: { mode: 'cloud', specVersion: 'parseCapture.v2' } });
+    expect(done).toMatchObject({ title: 'Call Alex about the invoice', headline: 'Call Alex re invoice', ai: { mode: 'cloud', specVersion: 'parseCapture.v3' } });
     expect(done.remindAt).toEqual([Date.parse('2026-12-01T14:00:00Z')]);
     } finally { stop(); }
   });

@@ -23,11 +23,14 @@ export interface InitOptions {
   /** 'memory' for environments without IndexedDB (e.g. MV3 service worker). */
   cache?: 'persistent' | 'memory';
   aiConfig?: AiConfig;
+  /** Runs right after the app is created, before any service is used (App Check must init first). */
+  onApp?: (app: FirebaseApp) => void;
 }
 
 export function initInkPager(config: FirebaseOptions, opts: InitOptions = {}): InkPagerFirebase {
   const existing = getApps()[0];
   const app = existing ?? initializeApp(config);
+  if (!existing) opts.onApp?.(app);
   const db = initializeFirestore(app, {
     ignoreUndefinedProperties: true,
     localCache: opts.cache === 'memory'

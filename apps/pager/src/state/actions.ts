@@ -1,5 +1,6 @@
-import type { Entry, Page, Priority, Settings, SignalSource } from '@inkpager/core';
+import type { Contact, Entry, Page, Priority, Rule, Settings, SignalSource } from '@inkpager/core';
 import {
+  deleteContact, deleteRule, saveContact, saveRule, type ContactInput, type RuleInput,
   ackPage, captureEntry, createSignal, pageFeedback, patch, saveSettings, setEntryStatus, snoozePage, type Db,
 } from '@inkpager/core/store';
 import type { Stores } from './model';
@@ -13,6 +14,10 @@ export interface Actions {
   saveSettings(s: Settings): void;
   setBuzzAt(p: Priority | null): void;
   testSignal(a: { source: SignalSource; title: string; text: string; sender?: string; app?: string }): void;
+  saveRule(input: RuleInput, existing?: Rule): void;
+  deleteRule(id: string): void;
+  saveContact(input: ContactInput, existing?: Contact): void;
+  deleteContact(id: string): void;
 }
 
 /** User intents → offline-safe Firestore writes (all via packages/core). */
@@ -30,5 +35,9 @@ export function createActions(db: Db, uid: string, deviceId: string, stores: Sto
     saveSettings: (s) => void saveSettings(db, uid, s).catch(warn),
     setBuzzAt: (p) => void patch(db, uid, 'devices', deviceId, { buzzAt: p }).catch(warn),
     testSignal: (a) => { createSignal(db, uid, { ...a, deviceId, threadKey: `${a.source}:${a.sender ?? a.title}` }); },
+    saveRule: (input, existing) => { saveRule(db, uid, input, existing); },
+    deleteRule: (id) => void deleteRule(db, uid, id).catch(warn),
+    saveContact: (input, existing) => { saveContact(db, uid, input, existing); },
+    deleteContact: (id) => void deleteContact(db, uid, id).catch(warn),
   };
 }

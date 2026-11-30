@@ -4,6 +4,7 @@ packages:
   - modules/*
   - functions
   - firebase
+  - evals
 allowBuilds:
   '@firebase/util': true
   esbuild: true

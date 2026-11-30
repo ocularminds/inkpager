@@ -53,6 +53,13 @@ node e2e/cleanup.mjs
 - [ ] App Check custom provider: backend callable `mintAppCheckToken` is **live**. Register the extension as a Firebase web app,
       add its app id to `functions/.env` → `EXTENSION_APP_IDS`, and redeploy Functions (ask Claude Code if unsure).
 
+## App Check rollout (required before 2027-01-21, ADR 0007)
+- [ ] Create a reCAPTCHA Enterprise key for the web domain(s); set `EXPO_PUBLIC_RECAPTCHA_SITE_KEY` for web builds.
+- [ ] Register in Firebase App Check: web (reCAPTCHA Enterprise), iOS (App Attest + DeviceCheck), Android (Play Integrity, app SHA-256).
+- [ ] Register debug tokens for dev builds/CI (`EXPO_PUBLIC_APPCHECK_DEBUG_TOKEN`).
+- [ ] After all clients ship with App Check: enforce for Firestore and Firebase AI Logic in the console, and set
+      `ENFORCE_APP_CHECK=true` in `functions/.env` and redeploy Functions (or ask Claude Code).
+
 ## Guardrails
 - Do not change AI routing, prompts (`contracts/ai`), privacy rules, Firestore rules, or Functions.
 - Never commit store credentials, keystores, `.p8` keys, or `apps/pager/config/`.

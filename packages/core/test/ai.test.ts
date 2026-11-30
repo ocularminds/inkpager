@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   canClaim, claim, complete, fail, holdsLease, pendingAi, parseCaptureSpec, triageSignalSpec,
-  parseJsonLoose, renderTemplate, mergeCaptureAi, mayClaim, fleetHasOnDevice, cloudAllowed, groundingVars, type Entry,
+  parseJsonLoose, renderTemplate, mergeCaptureAi, mayClaim, fleetHasOnDevice, cloudAllowed, groundingVars, localIso, type Entry,
 } from '../src/index.js';
 import { NOW, at, settings } from './fixtures.js';
 
@@ -123,4 +123,10 @@ describe('date grounding', () => {
     expect(lines[1]).toBe('Tue 2026-12-01 (tomorrow)');
     expect(lines[4]).toBe('Fri 2026-12-04');
   });
+});
+
+it('localIso renders local wall time with offset (DST-aware)', () => {
+  expect(localIso(at('2026-11-30T10:00:00+01:00'), 'Europe/Prague')).toBe('2026-11-30T10:00:00+01:00');
+  expect(localIso(at('2026-07-01T09:05:00+02:00'), 'Europe/Prague')).toBe('2026-07-01T09:05:00+02:00');
+  expect(localIso(at('2026-11-30T10:00:00-05:00'), 'America/New_York')).toBe('2026-11-30T10:00:00-05:00');
 });
