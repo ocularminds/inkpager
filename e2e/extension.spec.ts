@@ -13,8 +13,9 @@ test('extension: side panel capture and queued capture reach Firestore', async (
   test.skip(!existsSync(chromium.executablePath()) || !existsSync(EXT),
     'needs Playwright Chromium (`npx playwright install chromium`) and an emulator build of the extension');
   test.setTimeout(120_000);
+  // Branded Chrome no longer side-loads extensions; Playwright's bundled Chromium does.
   const context: BrowserContext = await chromium.launchPersistentContext('', {
-    channel: 'chrome', headless: true,
+    channel: 'chromium', headless: true,
     args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
   });
   const log: string[] = [];
