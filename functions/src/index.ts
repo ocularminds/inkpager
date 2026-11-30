@@ -12,6 +12,7 @@ import { createFeedToken as issueFeedToken, revokeFeed as revoke, setCalendarFee
 import { ingest as ingestMail } from './feeds/ingest.js';
 import { pollUserCalendars } from './calendar/poll.js';
 import { mintAppCheckToken as mint } from './appcheck/mint.js';
+import { deleteUserData, exportUserData } from './account/data.js';
 
 initializeApp();
 const db = getFirestore();
@@ -92,6 +93,14 @@ export const setCalendarFeeds = onCall(callOpts, (req) => saveCalendarFeeds(db, 
 // Exempt from ENFORCE_APP_CHECK: this is how the extension obtains App Check tokens in the first place.
 export const mintAppCheckToken = onCall({ region: REGION }, (req) =>
   mint(req.auth?.uid, req.data?.appId, EXTENSION_APP_IDS.value().split(',').map((s) => s.trim()).filter(Boolean)));
+
+/** Privacy: download everything you own (JSON) / delete your account and all data. */
+export const exportMyData = onCall(callOpts, (req) => exportUserData(db, uidOf(req.auth)));
+export const deleteMyAccount = onCall(callOpts, async (req) => {
+  if (req.data?.confirm !== 'DELETE') throw new HttpsError('failed-precondition', 'confirm with "DELETE"');
+  await deleteUserData(db, uidOf(req.auth));
+  return { deleted: true };
+});
 
 /** Gmail Apps Script endpoint (integrations/gmail/script). */
 export const ingest = onRequest({ region: REGION, cors: false, maxInstances: 5 }, async (req, res) => {

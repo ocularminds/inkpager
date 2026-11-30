@@ -11,6 +11,9 @@ const Mail = z.object({
 });
 const Body = z.object({ items: z.array(Mail).max(25) });
 
+/** Per-feed cap so a misbehaving script can't flood the pager (or AI spend). */
+export const INGEST_LIMIT_PER_HOUR = 120;
+
 export interface IngestResult { status: number; body: Record<string, unknown> }
 
 /**
@@ -27,9 +30,25 @@ export async function ingest(db: Firestore, method: string, authHeader: string |
   if (!parsed.success) return { status: 400, body: { error: 'invalid body', issues: parsed.error.issues.slice(0, 3).map((i) => i.message) } };
   const { uid, feedId } = link.data() as { uid: string; feedId: string };
   const now = Date.now();
+  if (!(await withinLimit(db, uid, feedId, parsed.data.items.length, now))) {
+    return { status: 429, body: { error: `rate limit: ${INGEST_LIMIT_PER_HOUR} items/hour per feed` } };
+  }
   for (const m of parsed.data.items) {
     await addSignal(db, uid, { source: 'email', sender: m.from, title: m.subject || '(no subject)', text: m.snippet, threadKey: `mail:${m.threadId}` }, now);
   }
   await db.doc(`users/${uid}/feeds/${feedId}`).update({ lastRunAt: now });
   return { status: 200, body: { created: parsed.data.items.length } };
+}
+
+/** Fixed one-hour window counter on the feed doc (transactional). */
+async function withinLimit(db: Firestore, uid: string, feedId: string, n: number, now: number): Promise<boolean> {
+  const ref = db.doc(`users/${uid}/feeds/${feedId}`);
+  const hour = Math.floor(now / 3_600_000);
+  return db.runTransaction(async (tx) => {
+    const d = (await tx.get(ref)).data() ?? {};
+    const used = d.rateHour === hour ? Number(d.rateCount ?? 0) : 0;
+    if (used + n > INGEST_LIMIT_PER_HOUR) return false;
+    tx.set(ref, { rateHour: hour, rateCount: used + n }, { merge: true });
+    return true;
+  });
 }

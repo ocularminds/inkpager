@@ -13,6 +13,7 @@ import { startNetwork } from './network';
 import { startPush } from '../push/register';
 import { startStatus } from './status';
 import { startWidget } from './widget';
+import { startDiagnostics } from './diagnostics';
 import { createStores, patchStore, type Stores } from './model';
 import { startReminders } from './reminders';
 import { useStore } from './store';
@@ -44,6 +45,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const onDeviceAi = await transport.onDeviceAvailable().catch(() => false);
       if (stopped) return;
       patchStore(stores.status, { onDevice: onDeviceAi });
+      stops.push(startDiagnostics(db, user.uid));
       stops.push(startNetwork(stores));
       stops.push(startLive(db, user.uid, stores));
       stops.push(registerDevice(db, user.uid, { id, onDeviceAi, eink }));

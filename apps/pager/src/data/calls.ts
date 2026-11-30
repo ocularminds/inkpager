@@ -17,4 +17,6 @@ export const calls: Calls = {
   createFeedToken: (label) => call('createFeedToken', { kind: 'gmail_script', label }),
   revokeFeed: (feedId) => call('revokeFeed', { feedId }),
   setCalendarFeeds: (urls) => call('setCalendarFeeds', { urls }),
+  exportMyData: () => call('exportMyData', {}),
+  deleteMyAccount: () => call('deleteMyAccount', { confirm: 'DELETE' }),
 };

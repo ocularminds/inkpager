@@ -5,4 +5,8 @@ export interface Calls {
   revokeFeed(feedId: string): Promise<void>;
   /** Secret iCal URLs are write-only for the app. */
   setCalendarFeeds(urls: string[]): Promise<{ count: number }>;
+  /** Everything the user owns, as JSON (secrets excluded). */
+  exportMyData(): Promise<Record<string, Record<string, unknown>>>;
+  /** Deletes all data and the sign-in account. */
+  deleteMyAccount(): Promise<{ deleted: boolean }>;
 }

@@ -34,6 +34,7 @@ on-device when a local model exists, cloud otherwise.
 | **M2 done (code):** App Check clients (web reCAPTCHA Enterprise, native Play Integrity/App Attest, debug) + callable enforcement switch; rules (with TEST), contacts/VIP, triage log screens; evals (50 cases, all thresholds met: triage ±1 100 %, capture time 100 %); CI workflows | ADR 0007; web e2e 3/3; production e2e green |
 | **M3 (code):** home-screen widgets (Android + iOS) and OS-scheduled reminders (exact alarm-clock), e-ink module (detection, volume/page keys via config plugin, flash full-refresh), Android status-line notification | ADR 0008; web e2e 4/4; core 111. Widgets: Android AppWidget + iOS WidgetKit (App Group) — generated/type-checked, **not built; Kotlin uncompiled** |
 | **M5 (code):** desktop PWA (service worker, wide layout, hotkeys, browser notifications) and Chrome extension (side panel with on-device AI worker, context menu/hotkey capture queue, badge, App Check custom provider) | ADR 0009; web e2e 5/5; extension e2e runs in CI |
+| **M6 slice (beta readiness):** export/delete account callables + YOUR DATA screen, client diagnostics (7-day TTL), ingest rate limit (120 items/h/feed), tester guide `docs/beta.md` | emulator 12/12 |
 | **Publishing assigned to Codex** | `AGENTS.md`, `docs/handoff/publishing.md` |
 | **Production live:** Firestore (default, nam5), rules/indexes/TTL, Remote Config, 3 Functions; production browser e2e passes (Gemini-triaged P5 page) | ADR 0005, `e2e/production.spec.ts` |
 | Removed: React PWA (rev 1), Dart domain + Flutter plan (rev 2) | — |

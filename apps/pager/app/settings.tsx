@@ -48,6 +48,7 @@ export default function SettingsScreen() {
           <Button label="FEEDS" onPress={() => router.push('/feeds')} />
           {mirror.supported ? <Button label="MIRROR" onPress={() => router.push('/mirror')} /> : null}
           <Button label="AI SPIKE" onPress={() => router.push('/spike')} />
+          <Button label="YOUR DATA" onPress={() => router.push('/account')} />
           {Platform.OS === 'web' ? <Button label="NOTIFICATIONS" onPress={() => void requestWebNotifications()} /> : null}
           <Button label="SIGN OUT" onPress={() => void auth.signOut()} />
         </ButtonRow>

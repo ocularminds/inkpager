@@ -1,20 +1,66 @@
 {
   "indexes": [
     {
-      "collectionGroup": "signals", "queryScope": "COLLECTION_GROUP",
-      "fields": [{ "fieldPath": "ai.state", "order": "ASCENDING" }, { "fieldPath": "receivedAt", "order": "ASCENDING" }]
+      "collectionGroup": "signals",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "ai.state",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "receivedAt",
+          "order": "ASCENDING"
+        }
+      ]
     },
     {
-      "collectionGroup": "pages", "queryScope": "COLLECTION_GROUP",
-      "fields": [{ "fieldPath": "state", "order": "ASCENDING" }, { "fieldPath": "deliverAt", "order": "ASCENDING" }]
+      "collectionGroup": "pages",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "state",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "deliverAt",
+          "order": "ASCENDING"
+        }
+      ]
     },
     {
-      "collectionGroup": "signals", "queryScope": "COLLECTION",
-      "fields": [{ "fieldPath": "threadKey", "order": "ASCENDING" }, { "fieldPath": "receivedAt", "order": "ASCENDING" }]
+      "collectionGroup": "signals",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "threadKey",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "receivedAt",
+          "order": "ASCENDING"
+        }
+      ]
     }
   ],
   "fieldOverrides": [
-    { "collectionGroup": "signals", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
-    { "collectionGroup": "pages", "fieldPath": "expireAt", "ttl": true, "indexes": [] }
+    {
+      "collectionGroup": "signals",
+      "fieldPath": "expireAt",
+      "ttl": true,
+      "indexes": []
+    },
+    {
+      "collectionGroup": "pages",
+      "fieldPath": "expireAt",
+      "ttl": true,
+      "indexes": []
+    },
+    {
+      "collectionGroup": "diagnostics",
+      "fieldPath": "expireAt",
+      "ttl": true,
+      "indexes": []
+    }
   ]
 }
