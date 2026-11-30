@@ -17,9 +17,13 @@ test('extension: side panel capture and queued capture reach Firestore', async (
     channel: 'chrome', headless: true,
     args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
   });
+  const log: string[] = [];
+  const step = (m: string) => log.push(`[step] ${m}`);
   try {
-    const sw = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
+    step('waiting for extension service worker');
+    const sw = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker', { timeout: 30_000 }));
     const id = new URL(sw.url()).host;
+    step(`service worker ${sw.url()}`);
 
     const email = `x${Date.now()}@example.com`;
     const signUp = await (await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo-key', {
@@ -27,11 +31,16 @@ test('extension: side panel capture and queued capture reach Firestore', async (
     })).json() as { localId: string };
 
     const page = await context.newPage();
+    page.on('console', (m) => log.push(`[panel ${m.type()}] ${m.text()}`));
+    page.on('pageerror', (e) => log.push(`[panel error] ${e.message}`));
+    step('open side panel');
     await page.goto(`chrome-extension://${id}/sidepanel.html`);
     await page.getByLabel('Email').fill(email);
     await page.getByLabel('Password').fill('secret123');
+    step('sign in');
     await page.getByRole('button', { name: 'SIGN IN' }).click();
     await expect(page.getByText('NO NEW MSGS')).toBeVisible({ timeout: 20_000 });
+    step('signed in');
 
     await page.getByLabel('Capture').fill('todo: buy stamps');
     await expect(page.locator('#preview')).toHaveText('TASK P3 · Buy stamps');
@@ -47,6 +56,8 @@ test('extension: side panel capture and queued capture reach Firestore', async (
     await expect.poll(titles, { timeout: 20_000 }).toEqual(['Buy stamps', 'Call Alex']);
     await page.screenshot({ path: 'e2e/out/extension.png' });
   } finally {
+    await test.info().attach('extension-log', { body: log.join('\n'), contentType: 'text/plain' });
+    console.log(log.join('\n'));
     await context.close();
   }
 });

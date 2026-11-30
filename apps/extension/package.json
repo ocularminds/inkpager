@@ -8,9 +8,18 @@
     "dev": "wxt",
     "build": "wxt build",
     "zip": "wxt zip",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "typecheck": "wxt prepare && tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "postinstall": "wxt prepare"
   },
-  "dependencies": { "@inkpager/core": "workspace:*", "firebase": "^13.4.0" },
-  "devDependencies": { "wxt": "^0.21.5", "typescript": "^7.0.2", "vitest": "^5.1.2", "@types/chrome": "*" }
+  "dependencies": {
+    "@inkpager/core": "workspace:*",
+    "firebase": "^13.4.0"
+  },
+  "devDependencies": {
+    "wxt": "^0.21.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "@types/chrome": "*"
+  }
 }
