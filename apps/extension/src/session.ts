@@ -3,7 +3,7 @@ import {
   DEFAULT_AI_CONFIG, TransportEngine, defaultSettings, fleetHasOnDevice, startOfLocalDay, visiblePages,
   type Contact, type Device, type Entry, type Page, type Rule, type Settings,
 } from '@inkpager/core';
-import { initInkPager, WebTransport } from '@inkpager/core/firebase';
+import { initInkPager, nanoStatus, WebTransport, type NanoStatus } from '@inkpager/core/firebase';
 import { ackPage, captureEntry, merge, queries, startAiWorker, watch, watchSettings } from '@inkpager/core/store';
 import { QUEUE_KEY, drain, enqueue } from './queue';
 import { initExtensionAppCheck } from './appcheck';
@@ -11,6 +11,8 @@ import { initExtensionAppCheck } from './appcheck';
 export interface PanelState {
   email: string | null;
   onDevice: boolean | null;
+  /** Chrome's Gemini Nano state; 'downloadable' offers the download in the panel. */
+  nano: NanoStatus | null;
   ai: '' | 'AI…' | 'AI!';
   settings: Settings;
   pages: Page[];
@@ -38,7 +40,7 @@ async function deviceId(): Promise<string> {
  * Firebase AI Logic hybrid; cloud only for own captures), and draining the capture queue.
  */
 export function startPanel(onChange: (s: PanelState) => void) {
-  const state: PanelState = { email: null, onDevice: null, ai: '', settings: defaultSettings(tz), pages: [], queued: 0 };
+  const state: PanelState = { email: null, onDevice: null, nano: null, ai: '', settings: defaultSettings(tz), pages: [], queued: 0 };
   const emit = () => onChange({ ...state, pages: visiblePages(state.pages, Date.now()) });
   let entries: Entry[] = []; let contacts: Contact[] = []; let rules: Rule[] = []; let devices: Device[] = [];
   let stops: Array<() => void> = [];
@@ -51,7 +53,8 @@ export function startPanel(onChange: (s: PanelState) => void) {
     if (!user) return;
     const uid = user.uid;
     const id = await deviceId();
-    state.onDevice = await transport.onDeviceAvailable().catch(() => false);
+    state.nano = await nanoStatus();
+    state.onDevice = state.nano === 'available';
     console.info('[inkpager] device', id, 'on-device AI', state.onDevice);
     // Fire-and-forget (offline-safe): never block the UI on a server round-trip.
     void merge(fb.db, uid, 'devices', id, {

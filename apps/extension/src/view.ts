@@ -19,7 +19,7 @@ export function render(s: PanelState): string {
     <div id="preview" class="line">&nbsp;</div><button type="submit">SAVE</button></form>
     <h2>STORED (${s.pages.length})</h2>
     <ul>${s.pages.slice(0, 8).map((p) => `<li><span>${p.priority} ${esc(p.headline)}</span><button data-ack="${esc(p.id)}">ACK</button></li>`).join('') || '<li>NO STORED MSGS</li>'}</ul>
-    <footer><button id="signout">SIGN OUT</button></footer>`;
+    <footer>${s.nano === 'downloadable' || s.nano === 'downloading' ? '<button id="nano">GET ON-DEVICE MODEL</button>' : ''}<button id="signout">SIGN OUT</button></footer>`;
 }
 
 /** Live deterministic preview while typing (same parser as the apps). */

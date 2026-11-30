@@ -1,4 +1,5 @@
 import { startPanel, type PanelState } from '../../src/session';
+import { downloadNano } from '@inkpager/core/firebase';
 import { preview, render } from '../../src/view';
 
 const root = document.getElementById('root')!;
@@ -43,4 +44,13 @@ root.addEventListener('click', (e) => {
   const el = e.target as HTMLElement;
   if (el.dataset.ack) void panel.ack(el.dataset.ack);
   if (el.id === 'signout') void panel.signOut();
+  if (el.id === 'nano') void getNano(el as HTMLButtonElement);
 });
+
+/** Chrome downloads Gemini Nano only inside a user gesture; reload so the panel registers as an on-device worker. */
+async function getNano(button: HTMLButtonElement) {
+  button.disabled = true;
+  const ok = await downloadNano((f) => { button.textContent = `DOWNLOADING ${Math.round(f * 100)}%`; });
+  if (ok) location.reload();
+  else { button.disabled = false; button.textContent = 'GET ON-DEVICE MODEL'; }
+}
