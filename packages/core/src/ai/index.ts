@@ -5,3 +5,4 @@ export * from './apply.js';
 export * from './unavailable.js';
 export * from './transport.js';
 export * from './privacy.js';
+export * from './share.js';

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
-import type { Page } from '@inkpager/core';
+import { formatShare, inferenceShare, type Page } from '@inkpager/core';
 import { queries, watch } from '@inkpager/core/store';
 import { Button, ButtonRow, InkText, PagedList, ago, useMinute } from '@inkpager/ink';
 import { useSession } from '../src/state/session';
@@ -10,7 +10,7 @@ import { usePageKeys } from '../src/eink/keys';
 
 const where = (p: Page) => (p.triage.mode === 'on_device' ? 'ON-DEVICE' : p.triage.mode === 'cloud' ? 'CLOUD' : p.triage.by.toUpperCase());
 
-/** Triage log: last 50 pages in any state, where inference ran, and feedback that tunes future triage (few-shots). */
+/** Triage log: last 50 pages in any state, where inference ran (with the on-device share), and feedback that tunes future triage (few-shots). */
 export default function LogScreen() {
   const { db, user, actions } = useSession();
   const router = useRouter();
@@ -25,6 +25,7 @@ export default function LogScreen() {
           <InkText bold>TRIAGE LOG ({pages.length})</InkText>
           <Button small label="BACK" onPress={() => router.back()} />
         </View>
+        {pages.length > 0 && <InkText line>{formatShare(inferenceShare(pages))}</InkText>}
         <PagedList keys={keys} items={pages} perPage={4} keyOf={(p) => p.id} empty="No pages yet." render={(p) => (
           <View style={{ borderBottomWidth: 1, borderStyle: 'dotted', paddingVertical: 4, gap: 2 }}>
             <InkText line bold>P{p.priority} {p.headline}</InkText>

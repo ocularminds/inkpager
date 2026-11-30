@@ -34,5 +34,7 @@ test('contacts, rules and triage log', async ({ page }) => {
   await text(page, 'LOG').click();
   await expect(vis(page.getByText(/^P5 /))).toBeVisible({ timeout: 100_000 });
   await expect(vis(page.getByText(/^FALLBACK · DELIVERED/))).toBeVisible();
+  // No Firebase AI Logic on the emulators: every page so far was triaged deterministically.
+  await expect(vis(page.getByText('ON-DEVICE 0% · CLOUD 0% · DET 100%'))).toBeVisible();
   await page.screenshot({ path: 'e2e/out/log.png' });
 });
