@@ -46,15 +46,19 @@ export function startPanel(onChange: (s: PanelState) => void) {
   const stopAuth = onAuthStateChanged(fb.auth, async (user) => {
     stops.forEach((s) => s()); stops = [];
     state.email = user?.email ?? null;
-    if (!user) { emit(); return; }
+    console.info('[inkpager] auth', user ? 'signed in' : 'signed out');
+    emit(); // render the signed-in shell immediately; data streams in below
+    if (!user) return;
     const uid = user.uid;
     const id = await deviceId();
     state.onDevice = await transport.onDeviceAvailable().catch(() => false);
-    await merge(fb.db, uid, 'devices', id, {
+    console.info('[inkpager] device', id, 'on-device AI', state.onDevice);
+    // Fire-and-forget (offline-safe): never block the UI on a server round-trip.
+    void merge(fb.db, uid, 'devices', id, {
       label: 'Chrome extension', roles: ['capture'], platform: 'extension', aiWorker: true,
       capabilities: { onDeviceAi: state.onDevice, eink: false, background: false }, buzzAt: null,
       lastSeen: Date.now(), updatedAt: Date.now(), createdAt: Date.now(), rev: 0,
-    }).catch(() => {});
+    }).catch((e) => console.warn('[inkpager] device registration', e));
     const engine = new TransportEngine(transport, (task) => ({ model: DEFAULT_AI_CONFIG.models[task], mode: DEFAULT_AI_CONFIG.modes[task] }));
     const save = async () => {
       for (const item of await drain(chrome.storage.local)) {
@@ -65,7 +69,7 @@ export function startPanel(onChange: (s: PanelState) => void) {
     chrome.storage.onChanged.addListener(onStorage);
     stops = [
       watchSettings(fb.db, uid, tz, (s) => { state.settings = s; emit(); }),
-      watch(fb.db, uid, 'pages', queries.activePages(fb.db), (l) => { state.pages = l.items; emit(); }),
+      watch(fb.db, uid, 'pages', queries.activePages(fb.db), (l) => { state.pages = l.items; console.info('[inkpager] pages', l.items.length, l.fromCache ? 'cache' : 'server'); emit(); }),
       watch(fb.db, uid, 'entries', queries.openEntries(fb.db), (l) => { entries = l.items; }),
       watch(fb.db, uid, 'contacts', queries.all(), (l) => { contacts = l.items; }),
       watch(fb.db, uid, 'rules', queries.all(), (l) => { rules = l.items; }),

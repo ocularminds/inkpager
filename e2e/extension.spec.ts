@@ -40,6 +40,8 @@ test('extension: side panel capture and queued capture reach Firestore', async (
     await page.getByLabel('Password').fill('secret123');
     step('sign in');
     await page.getByRole('button', { name: 'SIGN IN' }).click();
+    await expect(page.getByText('NO NEW MSGS').or(page.locator('#error:not(:empty)'))).toBeVisible({ timeout: 20_000 });
+    step(`after sign-in: error="${(await page.locator('#error').textContent().catch(() => '')) ?? ''}"`);
     await expect(page.getByText('NO NEW MSGS')).toBeVisible({ timeout: 20_000 });
     step('signed in');
 
