@@ -32,6 +32,7 @@ node e2e/cleanup.mjs
 ### 2. iOS (TestFlight, private beta)
 - [ ] Obtain the owner's Apple Developer Team ID; set signing (EAS credentials or Xcode automatic signing).
 - [ ] App Store Connect app record for `com.decionis.inkpager`; privacy manifest; export compliance.
+- [ ] Register App Group `group.com.decionis.inkpager` for `com.decionis.inkpager` and the widget extension `com.decionis.inkpager.widget` (needs its own provisioning); verify the iOS widget renders (ADR 0008).
 - [ ] APNs key → upload to Firebase Cloud Messaging (push is implemented: ADR 0006; iOS background mode `remote-notification` is set in `app.json`).
 - [ ] Time Sensitive Notifications capability (P5 pages use `interruption-level: time-sensitive`).
 - [ ] **App Check: App Attest** capability + Firebase App Check registration (required before 2027-01-21, ADR 0005).

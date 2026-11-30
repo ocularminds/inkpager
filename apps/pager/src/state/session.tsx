@@ -12,6 +12,7 @@ import { startLive } from './live';
 import { startNetwork } from './network';
 import { startPush } from '../push/register';
 import { startStatus } from './status';
+import { startWidget } from './widget';
 import { createStores, patchStore, type Stores } from './model';
 import { startReminders } from './reminders';
 import { useStore } from './store';
@@ -50,6 +51,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       stops.push(startReminders(db, user.uid, stores));
       stops.push(startPush(db, user.uid, id));
       stops.push(startStatus(stores));
+      stops.push(startWidget(stores));
       setSession({ user, deviceId: id, stores, actions: createActions(db, user.uid, id, stores), eink, db });
     })();
     return () => { stopped = true; stops.forEach((s) => s()); };
