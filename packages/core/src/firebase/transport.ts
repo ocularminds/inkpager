@@ -1,5 +1,6 @@
 import { getGenerativeModel, InferenceSource, type AI, type GenerativeModel } from 'firebase/ai';
 import type { AiTransport, GenerateRequest, GenerateResult } from '../ai/transport.js';
+import { nanoStatus } from './nano.js';
 
 /**
  * Firebase AI Logic hybrid inference for the web (Chrome): Gemini Nano via the Prompt API when
@@ -14,10 +15,7 @@ export class WebTransport implements AiTransport {
 
   /** Never blocks startup: browsers with the Prompt API disabled may never resolve availability(). */
   async onDeviceAvailable(timeoutMs = 3000): Promise<boolean> {
-    const lm = (globalThis as { LanguageModel?: { availability(): Promise<string> } }).LanguageModel;
-    if (!lm) return false;
-    const timeout = new Promise<string>((resolve) => setTimeout(() => resolve('timeout'), timeoutMs));
-    try { return (await Promise.race([lm.availability(), timeout])) === 'available'; } catch { return false; }
+    return (await nanoStatus(timeoutMs)) === 'available';
   }
 
   private model(req: GenerateRequest): GenerativeModel {

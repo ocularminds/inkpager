@@ -9,6 +9,7 @@ import { requestWebNotifications } from '../src/push/register';
 import { Platform } from 'react-native';
 import { useData, useSession, useStatus } from '../src/state/session';
 import { Shell } from '../src/views/shell';
+import { NanoDownload } from '../src/web/nano';
 
 /** Device buzz threshold, quiet hours, digest, AI status, dev test signal. */
 export default function SettingsScreen() {
@@ -29,6 +30,7 @@ export default function SettingsScreen() {
           <Button small label="BACK" onPress={() => router.back()} />
         </View>
         <InkText>AI on this device: {status.onDevice ? 'ON-DEVICE MODEL' : 'NO LOCAL MODEL (cloud for own notes only)'}</InkText>
+        {status.onDevice ? null : <NanoDownload />}
         <InkText>Buzz this device at</InkText>
         <ButtonRow>{([3, 4, 5, null] as (Priority | null)[]).map((p) => (
           <Button small key={String(p)} label={p ? `P${p}+` : 'NEVER'} selected={(me?.buzzAt ?? null) === p} onPress={() => actions.setBuzzAt(p)} />
