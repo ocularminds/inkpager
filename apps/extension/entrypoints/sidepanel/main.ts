@@ -4,9 +4,10 @@ import { preview, render } from '../../src/view';
 const root = document.getElementById('root')!;
 let current: PanelState | null = null;
 const panel = startPanel((s) => {
-  const typing = (document.activeElement as HTMLElement | null)?.closest('form');
   current = s;
-  if (typing && s.email) { // keep the user's draft: refresh only non-form regions
+  // Keep a half-typed capture: patch only the live regions while the capture form (not sign-in) has focus.
+  const drafting = (document.activeElement as HTMLElement | null)?.closest('form#capture') && root.querySelector('.ticker');
+  if (drafting && s.email) {
     root.querySelector('.ticker')?.replaceWith(htmlNode(render(s), '.ticker'));
     root.querySelector('ul')?.replaceWith(htmlNode(render(s), 'ul'));
     return;

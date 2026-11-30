@@ -12,10 +12,12 @@ export class WebTransport implements AiTransport {
 
   constructor(private readonly ai: AI) {}
 
-  async onDeviceAvailable(): Promise<boolean> {
+  /** Never blocks startup: browsers with the Prompt API disabled may never resolve availability(). */
+  async onDeviceAvailable(timeoutMs = 3000): Promise<boolean> {
     const lm = (globalThis as { LanguageModel?: { availability(): Promise<string> } }).LanguageModel;
     if (!lm) return false;
-    try { return (await lm.availability()) === 'available'; } catch { return false; }
+    const timeout = new Promise<string>((resolve) => setTimeout(() => resolve('timeout'), timeoutMs));
+    try { return (await Promise.race([lm.availability(), timeout])) === 'available'; } catch { return false; }
   }
 
   private model(req: GenerateRequest): GenerativeModel {
