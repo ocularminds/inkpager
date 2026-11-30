@@ -130,7 +130,7 @@ under the author's direction.
    cloud Gemini through Firebase AI Logic. That fallback is the hybrid behaviour we're demonstrating.
 3. Choose **CAPTURE** and type `remind me to call Alex tomorrow 2pm about the invoice`. It appears instantly, and within
    seconds the AI-tidied title and headline replace it.
-4. In **SETTINGS**, send a **TEST** signal. It becomes a page on the ticker line. Open it and choose **WHY** to see the
+4. In **SETTINGS**, press **SEND TEST SIGNAL**. It becomes a page on the ticker line. Open it and choose **WHY** to see the
    reason and where the inference ran (`ON_DEVICE` / `CLOUD` / `DETERMINISTIC`), then **ACK**.
 5. The Chrome extension is in `apps/extension`. Build it with `pnpm --filter @inkpager/extension build` and load
    `apps/extension/.output/chrome-mv3` unpacked. The side panel offers capture with a live preview, plus a right-click
