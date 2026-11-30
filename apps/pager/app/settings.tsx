@@ -5,6 +5,8 @@ import type { Priority, SignalSource } from '@inkpager/core';
 import { Button, ButtonRow, InkText, metrics, useTheme } from '@inkpager/ink';
 import { mirror } from '@inkpager/mirror';
 import { auth } from '../src/session/auth';
+import { requestWebNotifications } from '../src/push/register';
+import { Platform } from 'react-native';
 import { useData, useSession, useStatus } from '../src/state/session';
 import { Shell } from '../src/views/shell';
 
@@ -46,6 +48,7 @@ export default function SettingsScreen() {
           <Button label="FEEDS" onPress={() => router.push('/feeds')} />
           {mirror.supported ? <Button label="MIRROR" onPress={() => router.push('/mirror')} /> : null}
           <Button label="AI SPIKE" onPress={() => router.push('/spike')} />
+          {Platform.OS === 'web' ? <Button label="NOTIFICATIONS" onPress={() => void requestWebNotifications()} /> : null}
           <Button label="SIGN OUT" onPress={() => void auth.signOut()} />
         </ButtonRow>
         <InkText bold>TEST SIGNAL (DEV)</InkText>

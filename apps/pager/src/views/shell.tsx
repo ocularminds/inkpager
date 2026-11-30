@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useWindowDimensions } from 'react-native';
 import { usePathname, useRouter } from 'expo-router';
 import { visiblePages } from '@inkpager/core';
 import { FlashRefresh, Screen, StatusLine, Ticker } from '@inkpager/ink';
@@ -8,9 +9,11 @@ import { useData, usePages, useSession, useStatus } from '../state/session';
 export function Shell({ children, wide }: { children: ReactNode; wide?: boolean }) {
   const { actions, eink } = useSession();
   const router = useRouter();
+  const { width } = useWindowDimensions();
+  const desktop = wide || (!eink && width > 900); // desktop pager: wider column, same 1-bit rules
   return (
     <>
-    <Screen wide={wide} status={<Status />} ticker={
+    <Screen wide={desktop} status={<Status />} ticker={
       <TickerSlot onAck={actions.ack} onSnooze={(id) => actions.snooze(id, 15)} onWhy={(id) => router.push({ pathname: '/page/[id]', params: { id } })} />
     }>
       {children}

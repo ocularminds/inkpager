@@ -49,7 +49,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       stops.push(registerDevice(db, user.uid, { id, onDeviceAi, eink }));
       stops.push(startWorker(db, user.uid, id, stores, transport));
       stops.push(startReminders(db, user.uid, stores));
-      stops.push(startPush(db, user.uid, id));
+      stops.push(startPush(db, user.uid, id, stores));
       stops.push(startStatus(stores));
       stops.push(startWidget(stores));
       setSession({ user, deviceId: id, stores, actions: createActions(db, user.uid, id, stores), eink, db });

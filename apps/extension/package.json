@@ -1,0 +1,16 @@
+{
+  "name": "@inkpager/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "InkPager Chrome extension (MV3): capture selection, badge, side-panel pager with on-device Gemini Nano.",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": { "@inkpager/core": "workspace:*", "firebase": "^13.4.0" },
+  "devDependencies": { "wxt": "^0.21.5", "typescript": "^7.0.2", "vitest": "^5.1.2", "@types/chrome": "*" }
+}

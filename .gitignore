@@ -27,3 +27,5 @@ playwright-report/
 functions/deploy/
 !functions/.env
 evals/out/
+apps/extension/.output/
+apps/extension/.wxt/

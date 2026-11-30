@@ -5,6 +5,10 @@ import { Platform, View } from 'react-native';
 import { SessionProvider, useAuthState, useMaybeSession } from '../src/state/session';
 import { Login } from '../src/views/login';
 import { useOpenPageFromNotification } from '../src/push/taps';
+import { useHotkeys } from '../src/web/hotkeys';
+import { installPwa } from '../src/web/pwa';
+
+installPwa();
 
 /** Root: theme, session wiring, auth gate. No animations anywhere (e-ink rule). */
 export default function Layout() {
@@ -34,5 +38,6 @@ function Gate() {
 
 function Signed() {
   useOpenPageFromNotification();
+  useHotkeys();
   return <Stack screenOptions={{ headerShown: false, animation: 'none', contentStyle: { backgroundColor: '#fff' } }} />;
 }

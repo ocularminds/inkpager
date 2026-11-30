@@ -31,7 +31,11 @@ jobs:
         run: pnpm test:rules
       - name: Functions pipeline + feeds (emulators)
         run: pnpm --filter @inkpager/functions test:emu
-      - name: Web e2e (Expo web + emulators, Chrome)
+      - name: Extension (emulator build) + Playwright Chromium for extension e2e
+        run: |
+          INKPAGER_EMULATORS=1 pnpm --filter @inkpager/extension build
+          npx playwright install --with-deps chromium
+      - name: Web + extension e2e (Expo web + emulators)
         env: { CI: 'true' }
         run: npx firebase emulators:exec --only auth,firestore,functions --project demo-inkpager "npx playwright test --reporter=line"
       - uses: actions/upload-artifact@v4

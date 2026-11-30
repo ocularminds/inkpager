@@ -89,7 +89,8 @@ const uidOf = (auth: { uid: string } | undefined) => { if (!auth) throw new Http
 export const createFeedToken = onCall(callOpts, (req) => issueFeedToken(db, uidOf(req.auth), String(req.data?.kind ?? ''), String(req.data?.label ?? '')));
 export const revokeFeed = onCall(callOpts, (req) => revoke(db, uidOf(req.auth), String(req.data?.feedId ?? '')));
 export const setCalendarFeeds = onCall(callOpts, (req) => saveCalendarFeeds(db, uidOf(req.auth), req.data?.urls));
-export const mintAppCheckToken = onCall(callOpts, (req) =>
+// Exempt from ENFORCE_APP_CHECK: this is how the extension obtains App Check tokens in the first place.
+export const mintAppCheckToken = onCall({ region: REGION }, (req) =>
   mint(req.auth?.uid, req.data?.appId, EXTENSION_APP_IDS.value().split(',').map((s) => s.trim()).filter(Boolean)));
 
 /** Gmail Apps Script endpoint (integrations/gmail/script). */

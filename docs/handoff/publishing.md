@@ -50,12 +50,11 @@ node e2e/cleanup.mjs
 - [ ] Verify push channels (P5/P4 vibration patterns) and background wake on a real device.
 - [ ] Note: the e-ink devices (Boox/Bigme) install via Play internal testing.
 
-### 4. Chrome extension (after M5 builds `apps/extension`)
-- [ ] Chrome Web Store developer account; unlisted listing for testers.
-- [ ] Package the WXT build; privacy disclosures (on-device AI via Gemini Nano, Firebase AI Logic fallback).
-- [ ] App Check custom provider: backend callable `mintAppCheckToken` is **live**. Register the extension as a Firebase web app,
-      add its app id to `functions/.env` → `EXTENSION_APP_IDS`, and redeploy Functions (ask Claude Code if unsure).
-
+### 4. Chrome extension (`apps/extension` is built, ADR 0009)
+- [ ] Register the extension as its own Firebase web app; build with `INKPAGER_EXT_APP_ID=<app id> pnpm --filter @inkpager/extension build`
+      and add the id to `functions/.env` → `EXTENSION_APP_IDS`, then redeploy Functions (App Check custom provider).
+- [ ] `pnpm --filter @inkpager/extension zip`; Chrome Web Store unlisted listing for testers.
+- [ ] Privacy disclosures: selection text you capture; on-device Gemini Nano first, cloud fallback only for your own captures.
 ## App Check rollout (required before 2027-01-21, ADR 0007)
 - [ ] Create a reCAPTCHA Enterprise key for the web domain(s); set `EXPO_PUBLIC_RECAPTCHA_SITE_KEY` for web builds.
 - [ ] Register in Firebase App Check: web (reCAPTCHA Enterprise), iOS (App Attest + DeviceCheck), Android (Play Integrity, app SHA-256).
