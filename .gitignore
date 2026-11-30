@@ -16,6 +16,16 @@ test-results/
 
 # Firebase app configs (fetched by apps/pager/scripts/config.mjs)
 apps/pager/config/
+# Native signing credentials and local release artifacts
+*.p8
+*.p12
+*.mobileprovision
+*.jks
+*.keystore
+credentials.json
+*.ipa
+*.xcarchive/
+/build/ios/
 # Expo continuous native generation output
 apps/pager/android/
 apps/pager/ios/

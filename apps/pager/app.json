@@ -9,17 +9,21 @@
     "newArchEnabled": true,
     "ios": {
       "bundleIdentifier": "com.decionis.inkpager",
+      "appleTeamId": "5J6XF5LUH4",
+      "icon": "./assets/icon.png",
       "googleServicesFile": "./config/GoogleService-Info.plist",
       "deploymentTarget": "26.0",
       "supportsTablet": false,
+      "entitlements": {
+        "com.apple.developer.usernotifications.time-sensitive": true,
+        "com.apple.developer.devicecheck.appattest-environment": "production",
+        "com.apple.security.application-groups": [
+          "group.com.decionis.inkpager"
+        ]
+      },
       "infoPlist": {
         "UIBackgroundModes": [
           "remote-notification"
-        ]
-      },
-      "entitlements": {
-        "com.apple.security.application-groups": [
-          "group.com.decionis.inkpager"
         ]
       }
     },

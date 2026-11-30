@@ -54,10 +54,11 @@ Pod::Spec.new do |s|
   end
   # Swift package modules (incl. transitive FirebaseCoreInternal) are emitted into the shared configuration
   # products directory, not this pod's target-scoped BUILT_PRODUCTS_DIR (same fix as @react-native-firebase).
+  # During archive, FirebaseCoreInternal is a framework at the root of that directory.
   products = '${BUILD_DIR}/${CONFIGURATION}${EFFECTIVE_PLATFORM_NAME}'
   s.pod_target_xcconfig = {
     'SWIFT_INCLUDE_PATHS' => "$(inherited) \"#{products}\"",
-    'FRAMEWORK_SEARCH_PATHS' => "$(inherited) \"#{products}/PackageFrameworks\"",
+    'FRAMEWORK_SEARCH_PATHS' => "$(inherited) \"#{products}/PackageFrameworks\" \"#{products}\"",
     'SWIFT_ENABLE_EXPLICIT_MODULES' => 'NO',
   }
 end

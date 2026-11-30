@@ -1,0 +1,15 @@
+{
+  "cli": { "appVersionSource": "remote" },
+  "build": {
+    "testflight": {
+      "distribution": "store",
+      "environment": "production",
+      "ios": { "buildConfiguration": "Release", "autoIncrement": true }
+    }
+  },
+  "submit": {
+    "testflight": {
+      "ios": { "appleTeamId": "5J6XF5LUH4", "ascAppId": "6841149070" }
+    }
+  }
+}

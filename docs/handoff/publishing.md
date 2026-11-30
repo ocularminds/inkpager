@@ -9,7 +9,7 @@ Read `AGENTS.md` first. Report status by editing the checklist below; add questi
 | Firebase project `decionis-inkpager` | Blaze; Firestore `(default)` nam5; Auth email/password; Functions (us-central1), rules, indexes, Remote Config deployed; Gemini prepaid |
 | Registered Firebase apps | Web, Android `com.decionis.inkpager`, iOS `com.decionis.inkpager` |
 | Web (Expo web / PWA) | **Live.** Firebase Hosting released version `d1772ae28a08c6ed` on 2026-11-30. Desktop Chrome installed it and opened the sign-in screen in a standalone window. [Open InkPager](https://decionis-inkpager.web.app) |
-| iOS | `apps/pager` builds and launches on the simulator (Debug). **No signing, no device build, no App Store Connect record yet.** |
+| iOS | Apple accepted version `0.1.0` build `1`. France is in scope for the private beta. TestFlight reports `MISSING_EXPORT_COMPLIANCE` pending the French encryption declaration. [InkPager in TestFlight](https://appstoreconnect.apple.com/apps/6841149070/testflight) |
 | Android | Not yet built. `modules/ai` Android code is uncompiled; needs AICore-capable test device for on-device path (owner has none). |
 | Chrome extension | **Not built yet** (milestone M5, `apps/extension`). Publishing starts once it exists. |
 
@@ -30,15 +30,31 @@ node e2e/cleanup.mjs
 ```
 
 ### 2. iOS (TestFlight, private beta)
-- [ ] Obtain the owner's Apple Developer Team ID; set signing (EAS credentials or Xcode automatic signing).
-- [ ] App Store Connect app record for `com.decionis.inkpager`; privacy manifest; export compliance.
-- [ ] Register App Group `group.com.decionis.inkpager` for `com.decionis.inkpager` and the widget extension `com.decionis.inkpager.widget` (needs its own provisioning); verify the iOS widget renders (ADR 0008).
-- [ ] APNs key → upload to Firebase Cloud Messaging (push is implemented: ADR 0006; iOS background mode `remote-notification` is set in `app.json`).
-- [ ] Time Sensitive Notifications capability (P5 pages use `interruption-level: time-sensitive`).
-- [ ] **App Check: App Attest** capability + Firebase App Check registration (required before 2027-01-21, ADR 0005).
-- [ ] Build with EAS Build (preferred: the dev machine is disk-constrained, ~12 GB needed locally) or Xcode archive;
-      submit to TestFlight internal testing. Deployment target iOS 26 (Apple Foundation Models).
-- [ ] Verify on device: AI spike screen shows `ON_DEVICE` on an Apple Intelligence iPhone.
+
+- [x] Set team `5J6XF5LUH4` on the generated Xcode target and Firebase iOS app. The active signing certificates and existing `com.decionis.*` provisioning profiles belong to this team.
+- [x] Generated the opaque 1024 px App Store icon and the app privacy manifest. Verified the account-linked data declarations and React Native’s three required-reason API entries after CocoaPods installation.
+- [x] Added the Time Sensitive Notifications and production App Attest entitlements. Verified `remote-notification` background mode. Registered the Firebase App Attest provider and read back its one-hour token lifetime.
+- [x] Built version `0.1.0` (1) for a physical iPhone with signing disabled. Verified the Hermes bytecode, app icon, Firebase configuration and privacy manifest inside the compiled bundle. The local copy is at `build/ios/InkPager.app`.
+- [x] The Account Holder accepted the updated agreements. Xcode registered the explicit bundle ID with push notifications, Time Sensitive Notifications and App Attest. Apple's API confirmed the capabilities.
+- [x] Created the limited-access iOS app record `InkPager` with SKU `com.decionis.inkpager` and primary language English (U.S.). Apple's API confirmed app ID `6841149070`.
+- [x] Signed and exported version `0.1.0` build `1` for internal TestFlight. Verified Apple Distribution signatures on the app and WidgetKit extension, production push and App Attest, Time Sensitive Notifications and their shared App Group. The archive and IPA are in `build/ios/`.
+- [x] Created the `Internal` TestFlight group with manual build assignment and added the Account Holder as its sole tester.
+- [x] The owner confirmed distribution in France. Verified that Firestore’s gRPC transport includes BoringSSL in the shipped `RNFBFirestore` binary. Selecting standard encryption in addition to Apple’s OS and answering **Yes** to France led to Apple’s request for a **French encryption declaration approval form**. The form requires the document before it can be saved. [Apple’s export compliance guidance](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/)
+- [x] Prepared the French company presentation (`societe.pdf`), product brochure (`produit.pdf`) and technical brochure (`technique.pdf`) in the local release folder `build/ios/output/pdf/`.
+- [ ] Obtain InkPager’s ANSSI-issued **attestation de déclaration** with its dossier number. The owner reported acceptance and requested the upload. The PDF or the download link from the acceptance email is still needed. It can also be retrieved by signing in to the account that filed the declaration. [ANSSI dossiers](https://demarche.numerique.gouv.fr/dossiers)
+- [ ] Upload the ANSSI-issued attestation under **App Encryption Documentation** in App Store Connect. Once Apple approves it, associate the declaration with build `1`. [InkPager App Information](https://appstoreconnect.apple.com/apps/6841149070/distribution/info)
+- [x] Verified registered App Group capability for `com.decionis.inkpager` and `com.decionis.inkpager.widget`. Both distribution provisioning profiles include `group.com.decionis.inkpager`.
+- [x] Rendered the release widget view with sample normal and P5 data on an iOS 26.4 simulator. Verified the inverted P5 ticker, agenda and counts in `build/ios/widget.png`. Home Screen installation on a physical iPhone still needs a device check.
+- [ ] Configure production APNs for InkPager and test delivery on a signed build. Firebase lists no APNs key or certificate for this app. The team's existing production push key is scoped to Decionis Shield.
+- [x] Apple accepted the internal-only upload for `0.1.0` (1), delivery `82faab0b-f391-4bde-a874-a45e4e248182`, built with the iOS 26.4 SDK. Warning `ITMS-90725` requires Xcode 27 or later and the iOS 27 SDK or later for uploads and submissions starting in April 2027. Build 1 can proceed through export compliance on the existing upload.
+- [ ] Assign the processed build to the internal group and verify tester availability.
+- [ ] Verify the AI spike reports `ON_DEVICE` on an Apple Intelligence iPhone. The paired iPhone 14 Pro does not support Apple Intelligence.
+
+For a first ANSSI filing, the company representative signs the accuracy attestation and includes the company presentation and a registry extract issued within three months, or its foreign equivalent. ANSSI sends the link to its declaration certificate in the acceptance email. [ANSSI filing guide](https://demarche.numerique.gouv.fr/commencer/declaration-relative-a-un-moyen-de-cryptologie)
+
+To archive locally, open `apps/pager/ios/InkPager.xcworkspace`, choose the `InkPager` scheme and a generic iOS device, then use **Product → Archive**. Choose **TestFlight Internal Only** in Xcode Organizer for private internal builds.
+
+For EAS, the build and submit profiles are named `testflight` in `apps/pager/eas.json`. From `apps/pager`, sign in to EAS and link the Expo project. Set the production **file** environment variable `GOOGLE_SERVICES_PLIST` from `config/GoogleService-Info.plist`. Verified that Expo can generate the iOS project from the EAS source archive using this external file. Build with `eas build --platform ios --profile testflight` and submit that build with `eas submit --platform ios --profile testflight --id <build-id>`.
 
 ### 3. Android (Play internal testing)
 - [ ] Play Console app `com.decionis.inkpager`; upload key / Play App Signing.
@@ -57,7 +73,7 @@ node e2e/cleanup.mjs
 - [ ] Privacy disclosures: selection text you capture; on-device Gemini Nano first, cloud fallback only for your own captures.
 ## App Check rollout (required before 2027-01-21, ADR 0007)
 - [ ] Create a reCAPTCHA Enterprise key for the web domain(s); set `EXPO_PUBLIC_RECAPTCHA_SITE_KEY` for web builds.
-- [ ] Register in Firebase App Check: web (reCAPTCHA Enterprise), iOS (App Attest + DeviceCheck), Android (Play Integrity, app SHA-256).
+- [ ] Finish Firebase App Check registration for web (reCAPTCHA Enterprise), iOS (DeviceCheck fallback) and Android (Play Integrity, app SHA-256). iOS App Attest is registered. Firebase reported `privateKeySet: false` for DeviceCheck on 2026-11-30.
 - [ ] Register debug tokens for dev builds/CI (`EXPO_PUBLIC_APPCHECK_DEBUG_TOKEN`).
 - [ ] After all clients ship with App Check: enforce for Firestore and Firebase AI Logic in the console, and set
       `ENFORCE_APP_CHECK=true` in `functions/.env` and redeploy Functions (or ask Claude Code).
@@ -72,5 +88,4 @@ node e2e/cleanup.mjs
 - Callables: `createFeedToken`, `revokeFeed`, `setCalendarFeeds`, `mintAppCheckToken` (us-central1)
 
 ## Open questions
-- Is `5J6XF5LUH4` the Apple Developer team for `com.decionis.inkpager`? This Mac has valid Apple Development and Apple Distribution identities for that team. The Firebase iOS registration and Xcode target have no team assigned, and there is no installed provisioning profile for this bundle ID.
 - Who owns the Play developer account?
