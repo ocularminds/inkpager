@@ -1,0 +1,21 @@
+plugins {
+  id 'com.android.library'
+  id 'org.jetbrains.kotlin.android'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.decionis.inkpager.mirror'
+version = '0.1.0'
+
+android {
+  namespace 'com.decionis.inkpager.mirror'
+  defaultConfig { minSdkVersion 26 }
+}
+
+dependencies {
+  // Same native Firebase instance @react-native-firebase initialises (auth state shared with the JS app).
+  implementation platform('com.google.firebase:firebase-bom:35.2.0')
+  implementation 'com.google.firebase:firebase-firestore'
+  implementation 'com.google.firebase:firebase-auth'
+  implementation 'androidx.core:core-ktx:1.13.1'
+}

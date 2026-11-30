@@ -1,0 +1,33 @@
+{
+  "context": { "now": "2026-11-30T10:00:00+01:00", "tz": "Europe/Prague" },
+  "decide": [
+    { "name": "P4 by day", "candidate": 4, "expect": { "priority": 4, "page": true, "deliverAt": "2026-11-30T10:00:00+01:00" } },
+    { "name": "quiet hours downgrade", "now": "2026-11-30T23:00:00+01:00", "candidate": 4, "expect": { "priority": 3 } },
+    { "name": "P5 breaks quiet hours", "now": "2026-11-30T23:00:00+01:00", "candidate": 5, "expect": { "priority": 5 } },
+    { "name": "cooldown", "candidate": 4, "recentBuzzes": 4, "expect": { "priority": 3 } },
+    { "name": "digest", "candidate": 2, "expect": { "deliverAt": "2026-11-30T17:30:00+01:00", "page": true } },
+    { "name": "noise", "candidate": 1, "expect": { "page": false } },
+    { "name": "vip", "candidate": 2, "vip": true, "expect": { "priority": 4 } },
+    { "name": "mute wins", "candidate": 5, "rules": [
+        { "match": { "app": "slack" }, "action": "mute" },
+        { "match": { "app": "Slack" }, "action": "set", "priority": 5 } ], "expect": { "priority": 1, "page": false } },
+    { "name": "min then max", "candidate": 2, "rules": [
+        { "match": { "sender": "dan" }, "action": "min", "priority": 4 },
+        { "match": { "keyword": "HELLO" }, "action": "max", "priority": 3 } ], "expect": { "priority": 3 } },
+    { "name": "empty match never fires", "candidate": 2, "rules": [{ "match": {}, "action": "set", "priority": 5 }], "expect": { "priority": 2 } }
+  ],
+  "subject": { "source": "mirror", "app": "Slack", "sender": "Dana", "title": "hi", "text": "hello" },
+  "fallback": [
+    { "signal": { "source": "email", "title": "Newsletter", "text": "weekly" }, "expect": { "priority": 2 } },
+    { "signal": { "source": "email", "title": "Site is DOWN", "text": "" }, "expect": { "priority": 4 } },
+    { "signal": { "source": "mirror", "app": "Signal", "sender": "Mum", "title": "hi", "text": "call me" }, "vip": true, "expect": { "priority": 4, "headline": "Mum: hi" } }
+  ],
+  "prefilter": [
+    { "name": "allowlist mutes", "allowlist": ["Slack"], "expect": "muted" },
+    { "name": "allowlist passes (case-insensitive)", "allowlist": ["whatsapp"], "expect": "pass" },
+    { "name": "duplicate", "recent": [{ "id": "a", "threadKey": "wa:dana", "text": "You there? ", "ago": 60000 }], "expect": "duplicate" },
+    { "name": "outside window", "recent": [{ "id": "a", "threadKey": "wa:dana", "text": "You there? ", "ago": 660000 }], "expect": "pass" },
+    { "name": "collapse", "recent": [{ "id": "a", "threadKey": "wa:dana", "text": "hi", "ago": 60000, "pageId": "p1", "pageState": "delivered" }], "expect": "collapsed" }
+  ],
+  "prefilterSignal": { "source": "mirror", "app": "WhatsApp", "title": "Dana", "text": "you there?", "threadKey": "wa:dana" }
+}

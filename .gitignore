@@ -1,0 +1,28 @@
+node_modules/
+dist/
+lib/
+.turbo/
+*.log
+.env
+.env.*
+!.env.example
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+coverage/
+.DS_Store
+test-results/
+
+# Firebase app configs (fetched by apps/pager/scripts/config.mjs)
+apps/pager/config/
+# Expo continuous native generation output
+apps/pager/android/
+apps/pager/ios/
+apps/pager/.expo/
+apps/pager/dist/
+e2e/out/
+test-results/
+playwright-report/
+functions/deploy/
+!functions/.env

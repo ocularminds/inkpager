@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+  - modules/*
+  - functions
+  - firebase
+allowBuilds:
+  '@firebase/util': true
+  esbuild: true
+  protobufjs: false
+  # Firebase Hosting uses glob rewrites. Its local server makes native RE2 optional.
+  re2: false

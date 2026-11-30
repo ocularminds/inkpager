@@ -1,0 +1,12 @@
+{
+  "name": "@inkpager/ink",
+  "version": "0.1.0",
+  "private": true,
+  "description": "InkPager 'Ink' design system for React Native (iOS, Android, Web): 1-bit, zero-motion, pager grid.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": { "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": { "@inkpager/core": "workspace:*" },
+  "peerDependencies": { "react": "*", "react-native": "*" },
+  "devDependencies": { "@types/react": "~19.2.0", "react": "19.3.0", "react-native": "0.88.1", "typescript": "^7.0.2" }
+}

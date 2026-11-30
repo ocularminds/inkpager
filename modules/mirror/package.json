@@ -1,0 +1,10 @@
+{
+  "name": "@inkpager/mirror",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Android notification mirror: allow-listed notifications become InkPager signals (NotificationListenerService).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": { "expo": "*", "react-native": "*", "@react-native-firebase/app": "*" },
+  "devDependencies": { "expo": "^58.1.0" }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@inkpager/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./firebase": "./src/firebase/index.ts",
+    "./store": "./src/store/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "chrono-node": "^2.10.3",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "firebase": "^13.4.0"
+  },
+  "peerDependenciesMeta": {
+    "firebase": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "firebase": "^13.4.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

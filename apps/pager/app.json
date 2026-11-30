@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "InkPager",
+    "slug": "inkpager",
+    "scheme": "inkpager",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.decionis.inkpager",
+      "googleServicesFile": "./config/GoogleService-Info.plist",
+      "deploymentTarget": "26.0",
+      "supportsTablet": false,
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "remote-notification"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.decionis.inkpager",
+      "googleServicesFile": "./config/google-services.json",
+      "minSdkVersion": 26
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "InkPager",
+      "favicon": "./public/icons/192.png",
+      "themeColor": "#000000",
+      "backgroundColor": "#ffffff"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth",
+      "@react-native-firebase/messaging",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "dynamic",
+            "deploymentTarget": "26.0"
+          },
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

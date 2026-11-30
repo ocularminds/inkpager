@@ -1,0 +1,24 @@
+{
+  "name": "inkpager",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "emulators": "firebase emulators:start --project demo-inkpager",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-inkpager \"pnpm --filter @inkpager/rules emu\"",
+    "contracts": "node contracts/codegen/kotlin.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "firebase-tools": "^15.37.0",
+    "turbo": "^2.11.13",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

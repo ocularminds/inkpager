@@ -1,7 +1,7 @@
 # InkPager
 
 A calm, offline-first PIM with a pager as its interface. See `docs/brief.md`, `docs/design.md`,
-`docs/implementation-plan.md` and `docs/adr/`.
+`docs/plan.md` and `docs/adr/`.
 
 ## Layout
 

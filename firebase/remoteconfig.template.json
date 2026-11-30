@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "ai_model_parseCapture": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "description": "Firebase AI Logic cloud model for capture parsing",
+      "valueType": "STRING"
+    },
+    "ai_model_triageSignal": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "description": "Firebase AI Logic cloud model for triage",
+      "valueType": "STRING"
+    },
+    "ai_mode_parseCapture": {
+      "defaultValue": {
+        "value": "prefer_on_device"
+      },
+      "description": "InferenceMode for capture parsing",
+      "valueType": "STRING"
+    },
+    "ai_mode_triageSignal": {
+      "defaultValue": {
+        "value": "prefer_on_device"
+      },
+      "description": "InferenceMode for triage",
+      "valueType": "STRING"
+    },
+    "ai_location": {
+      "defaultValue": {
+        "value": "global"
+      },
+      "description": "Agent Platform Gemini API location",
+      "valueType": "STRING"
+    },
+    "ai_ondevice_grace_ms": {
+      "defaultValue": {
+        "value": "15000"
+      },
+      "description": "Cloud-only AI workers wait this long after an item is created when an on-device-capable worker is active (fleet on-device first)",
+      "valueType": "NUMBER"
+    },
+    "ai_backend": {
+      "defaultValue": {
+        "value": "google"
+      },
+      "description": "Cloud fallback backend: google = Gemini Developer API (free tier), agent = Agent Platform (Blaze)",
+      "valueType": "STRING"
+    }
+  }
+}

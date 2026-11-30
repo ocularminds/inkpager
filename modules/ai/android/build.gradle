@@ -1,0 +1,23 @@
+plugins {
+  id 'com.android.library'
+  id 'org.jetbrains.kotlin.android'
+  id 'org.jetbrains.kotlin.plugin.serialization'
+  id 'com.google.devtools.ksp'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.decionis.inkpager.ai'
+version = '0.1.0'
+
+android {
+  namespace 'com.decionis.inkpager.ai'
+  defaultConfig { minSdkVersion 26 }
+}
+
+dependencies {
+  implementation platform('com.google.firebase:firebase-bom:35.2.0')
+  implementation 'com.google.firebase:firebase-ai'
+  implementation 'com.google.firebase:firebase-ai-ondevice:16.0.0-beta08'
+  ksp 'com.google.firebase:firebase-ai-ksp-processor:17.0.0'
+  implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1'
+}
