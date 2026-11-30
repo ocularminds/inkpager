@@ -10,7 +10,7 @@ Read `AGENTS.md` first. Report status by editing the checklist below; add questi
 | Registered Firebase apps | Web, Android `com.decionis.inkpager`, iOS `com.decionis.inkpager` |
 | Web (Expo web / PWA) | **Live.** Firebase Hosting released version `d1772ae28a08c6ed` on 2026-11-30. Desktop Chrome installed it and opened the sign-in screen in a standalone window. [Open InkPager](https://decionis-inkpager.web.app) |
 | iOS | Apple accepted version `0.1.0` build `1`. France is in scope for the private beta. TestFlight reports `MISSING_EXPORT_COMPLIANCE` pending the French encryption declaration. [InkPager in TestFlight](https://appstoreconnect.apple.com/apps/6841149070/testflight) |
-| Android | Not yet built. `modules/ai` Android code is uncompiled; needs AICore-capable test device for on-device path (owner has none). |
+| Android | **Native modules compile** (2026-11-30): the earlier `org.jetbrains.kotlin.plugin.serialization ... was not found` failure is fixed by the `@inkpager/ai` config plugin (adds kotlin-serialization + KSP to the root classpath) and Kotlin 2.3.21 via `expo-build-properties` (Firebase/ML Kit artifacts carry Kotlin 2.4 metadata). Re-run `expo prebuild --platform android` before building. CI job `android` assembles a debug APK. On-device path still needs an AICore test device (owner has none). |
 | Chrome extension | **Not built yet** (milestone M5, `apps/extension`). Publishing starts once it exists. |
 
 Config files come from `pnpm --filter @inkpager/pager config` (writes gitignored `apps/pager/config/` and `.env.local`).

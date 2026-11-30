@@ -59,13 +59,15 @@
             "deploymentTarget": "26.0"
           },
           "android": {
-            "minSdkVersion": 26
+            "minSdkVersion": 26,
+            "kotlinVersion": "2.3.21"
           }
         }
       ],
       "expo-secure-store",
       "@react-native-firebase/app-check",
       "@inkpager/eink",
+      "@inkpager/ai",
       "@bacons/apple-targets"
     ],
     "experiments": {
