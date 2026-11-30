@@ -44,6 +44,8 @@ node e2e/cleanup.mjs
 - [ ] First release build (AAB) via EAS Build; internal testing track.
 - [ ] **App Check: Play Integrity** registration (needs the Play-distributed build).
 - [ ] Data safety form; **NotificationListener policy declaration** for `modules/mirror` (implemented, ADR 0006; first Android build must also verify the Kotlin compiles).
+- [ ] Play policy declaration for **`USE_EXACT_ALARM`** (reminders fire via exact alarm-clock; calendar/reminder use case, ADR 0008).
+- [ ] On a Boox/Bigme: verify volume keys page lists and the flash full-refresh clears ghosting (`modules/eink`, ADR 0008).
 - [ ] Verify push channels (P5/P4 vibration patterns) and background wake on a real device.
 - [ ] Note: the e-ink devices (Boox/Bigme) install via Play internal testing.
 

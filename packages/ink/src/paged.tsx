@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import { Button } from './button';
 import { InkText } from './text';
@@ -24,11 +24,16 @@ export interface PagedListProps<T> {
   keyOf: (item: T) => string;
   render: (item: T) => ReactNode;
   empty?: string;
+  /** Hardware/keyboard page keys (e-ink volume keys); returns unsubscribe. */
+  keys?: (onKey: (direction: 'next' | 'prev') => void) => () => void;
 }
 
 /** Fixed-size page of rows with ◀ ▶ controls. Hardware keys call next/prev via modules/eink later. */
-export function PagedList<T>({ items, perPage, keyOf, render, empty }: PagedListProps<T>) {
+export function PagedList<T>({ items, perPage, keyOf, render, empty, keys }: PagedListProps<T>) {
   const p = usePaged(items, perPage);
+  const nav = useRef(p);
+  nav.current = p;
+  useEffect(() => keys?.((d) => (d === 'next' ? nav.current.next() : nav.current.prev())), [keys]);
   return (
     <View style={{ gap: 2 }}>
       {p.slice.map((it) => <View key={keyOf(it)}>{render(it)}</View>)}

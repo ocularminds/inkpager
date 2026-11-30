@@ -7,3 +7,4 @@ export * from './ticker';
 export * from './status';
 export * from './screen';
 export * from './format';
+export * from './flash';

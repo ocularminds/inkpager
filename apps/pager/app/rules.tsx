@@ -6,6 +6,7 @@ import { Button, ButtonRow, InkText, PagedList } from '@inkpager/ink';
 import { useData, useSession } from '../src/state/session';
 import { Choice, Field } from '../src/views/fields';
 import { Shell } from '../src/views/shell';
+import { usePageKeys } from '../src/eink/keys';
 
 const FIELDS = ['sender', 'app', 'keyword', 'source'] as const;
 const ACTIONS = ['mute', 'min', 'max', 'set'] as const;
@@ -16,6 +17,7 @@ export default function RulesScreen() {
   const { rules } = useData();
   const { actions } = useSession();
   const router = useRouter();
+  const keys = usePageKeys();
   const [field, setField] = useState<(typeof FIELDS)[number]>('sender');
   const [value, setValue] = useState('');
   const [action, setAction] = useState<(typeof ACTIONS)[number]>('min');
@@ -37,7 +39,7 @@ export default function RulesScreen() {
           <InkText bold>RULES ({sorted.length})</InkText>
           <Button small label="BACK" onPress={() => router.back()} />
         </View>
-        <PagedList items={sorted} perPage={5} keyOf={(r) => r.id} empty="No rules yet." render={(r) => (
+        <PagedList keys={keys} items={sorted} perPage={5} keyOf={(r) => r.id} empty="No rules yet." render={(r) => (
           <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
             <View style={{ flex: 1 }}><InkText line>{r.enabled ? '' : '(off) '}{describe(r)}</InkText></View>
             <Button small label={r.enabled ? 'ON' : 'OFF'} selected={r.enabled} onPress={() => actions.saveRule({ ...r, enabled: !r.enabled }, r)} />

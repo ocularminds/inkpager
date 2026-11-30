@@ -21,7 +21,11 @@
     "android": {
       "package": "com.decionis.inkpager",
       "googleServicesFile": "./config/google-services.json",
-      "minSdkVersion": 26
+      "minSdkVersion": 26,
+      "permissions": [
+        "android.permission.USE_EXACT_ALARM",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -51,7 +55,8 @@
         }
       ],
       "expo-secure-store",
-      "@react-native-firebase/app-check"
+      "@react-native-firebase/app-check",
+      "@inkpager/eink"
     ],
     "experiments": {
       "typedRoutes": true

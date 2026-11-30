@@ -5,6 +5,7 @@ import { mirror, type MirrorConfig } from '@inkpager/mirror';
 import { Button, ButtonRow, InkText, PagedList } from '@inkpager/ink';
 import { useSession } from '../src/state/session';
 import { Shell } from '../src/views/shell';
+import { usePageKeys } from '../src/eink/keys';
 
 /**
  * Android notification mirror: forward chosen apps' notifications from this phone to InkPager.
@@ -12,6 +13,7 @@ import { Shell } from '../src/views/shell';
  */
 export default function MirrorScreen() {
   const router = useRouter();
+  const keys = usePageKeys();
   const { deviceId } = useSession();
   const [access, setAccess] = useState(mirror.hasAccess());
   const [cfg, setCfg] = useState<MirrorConfig>(mirror.getConfig());
@@ -42,7 +44,7 @@ export default function MirrorScreen() {
               <Button label={cfg.enabled ? 'MIRROR ON' : 'MIRROR OFF'} selected={cfg.enabled} disabled={!access} onPress={() => save({ enabled: !cfg.enabled })} />
             </ButtonRow>
             <InkText bold>FORWARD THESE APPS ({cfg.allowlist.length})</InkText>
-            <PagedList items={cfg.seen} perPage={8} keyOf={(a) => a.pkg} empty="No apps seen yet: notifications appear here once access is granted."
+            <PagedList keys={keys} items={cfg.seen} perPage={8} keyOf={(a) => a.pkg} empty="No apps seen yet: notifications appear here once access is granted."
               render={(a) => (
                 <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: cfg.allowlist.includes(a.pkg) }} onPress={() => toggle(a.pkg)}
                   style={{ flexDirection: 'row', gap: 8, paddingVertical: 6 }}>

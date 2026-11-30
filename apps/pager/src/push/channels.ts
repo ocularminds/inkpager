@@ -2,7 +2,7 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 /** Android channels encode the pager feel: P5 long-long-long, P4 short-short, everything else silent. */
-export const CHANNELS = { urgent: 'pager.p5', soon: 'pager.p4', silent: 'pager.silent' } as const;
+export const CHANNELS = { urgent: 'pager.p5', soon: 'pager.p4', silent: 'pager.silent', status: 'pager.status' } as const;
 
 export async function ensureChannels(): Promise<void> {
   if (Platform.OS !== 'android') return;
@@ -17,6 +17,10 @@ export async function ensureChannels(): Promise<void> {
   });
   await Notifications.setNotificationChannelAsync(CHANNELS.silent, {
     name: 'Pager · stored', importance: Notifications.AndroidImportance.LOW, vibrationPattern: null, enableVibrate: false, sound: null,
+  });
+  await Notifications.setNotificationChannelAsync(CHANNELS.status, {
+    name: 'Pager · status line', importance: Notifications.AndroidImportance.MIN, vibrationPattern: null, enableVibrate: false,
+    sound: null, showBadge: false, lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
   });
 }
 

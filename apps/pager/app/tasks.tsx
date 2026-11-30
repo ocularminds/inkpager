@@ -5,12 +5,14 @@ import { openTasks } from '@inkpager/core';
 import { Button, InkText, PagedList, dayLabel } from '@inkpager/ink';
 import { useData, useSession } from '../src/state/session';
 import { Shell } from '../src/views/shell';
+import { usePageKeys } from '../src/eink/keys';
 
 /** Open tasks; tapping a row completes it. */
 export default function TasksScreen() {
   const { entries, settings } = useData();
   const { actions } = useSession();
   const router = useRouter();
+  const keys = usePageKeys();
   const tasks = useMemo(() => openTasks(entries), [entries]);
   return (
     <Shell>
@@ -18,7 +20,7 @@ export default function TasksScreen() {
         <InkText bold>TASKS ({tasks.length})</InkText>
         <Button small label="BACK" onPress={() => router.back()} />
       </View>
-      <PagedList items={tasks} perPage={10} keyOf={(x) => x.id} empty="All clear." render={(x) => (
+      <PagedList keys={keys} items={tasks} perPage={10} keyOf={(x) => x.id} empty="All clear." render={(x) => (
         <Pressable accessibilityRole="button" accessibilityLabel={`Complete ${x.title}`} onPress={() => actions.setEntryStatus(x.id, 'done')}
           style={{ flexDirection: 'row', gap: 8, paddingVertical: 6 }}>
           <InkText>▢</InkText>

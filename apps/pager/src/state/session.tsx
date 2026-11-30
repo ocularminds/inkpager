@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Platform } from 'react-native';
+import { eink } from '@inkpager/eink';
 import type { Db } from '@inkpager/core/store';
 import { createTransport } from '../ai/transport';
 import { createDb } from '../data/db';
@@ -11,6 +11,7 @@ import { registerDevice } from './device';
 import { startLive } from './live';
 import { startNetwork } from './network';
 import { startPush } from '../push/register';
+import { startStatus } from './status';
 import { createStores, patchStore, type Stores } from './model';
 import { startReminders } from './reminders';
 import { useStore } from './store';
@@ -21,11 +22,7 @@ export interface Session { user: SessionUser; deviceId: string; stores: Stores; 
 const SessionCtx = createContext<Session | null>(null);
 const AuthCtx = createContext<{ user: SessionUser | null | undefined }>({ user: undefined });
 
-function detectEink(): boolean {
-  if (Platform.OS !== 'web') return false; // native: modules/eink (M3)
-  const q = new URLSearchParams(globalThis.location?.search ?? '').get('eink');
-  return q === '1';
-}
+const detectEink = (): boolean => eink.isEink(); // Boox/Bigme etc. on Android; ?eink=1 on web
 
 /** Auth gate + per-user session wiring (live data, device registration, AI worker, reminders). */
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -52,6 +49,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       stops.push(startWorker(db, user.uid, id, stores, transport));
       stops.push(startReminders(db, user.uid, stores));
       stops.push(startPush(db, user.uid, id));
+      stops.push(startStatus(stores));
       setSession({ user, deviceId: id, stores, actions: createActions(db, user.uid, id, stores), eink, db });
     })();
     return () => { stopped = true; stops.forEach((s) => s()); };

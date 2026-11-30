@@ -6,3 +6,4 @@ export * from './policy/index.js';
 export * from './ai/index.js';
 export * from './schedule/reminders.js';
 export * from './schedule/agenda.js';
+export * from './schedule/plan.js';

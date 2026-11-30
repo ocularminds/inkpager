@@ -1,0 +1,10 @@
+{
+  "name": "@inkpager/eink",
+  "version": "0.1.0",
+  "private": true,
+  "description": "E-ink support: device detection and hardware page keys (volume/page keys) on Android.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": { "expo": "*", "react-native": "*" },
+  "devDependencies": { "expo": "^58.1.0", "@expo/config-plugins": "*" }
+}

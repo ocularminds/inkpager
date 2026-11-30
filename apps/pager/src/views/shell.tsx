@@ -1,19 +1,31 @@
 import type { ReactNode } from 'react';
-import { useRouter } from 'expo-router';
-import { Screen, StatusLine, Ticker } from '@inkpager/ink';
+import { usePathname, useRouter } from 'expo-router';
+import { visiblePages } from '@inkpager/core';
+import { FlashRefresh, Screen, StatusLine, Ticker } from '@inkpager/ink';
 import { useData, usePages, useSession, useStatus } from '../state/session';
 
 /** Pager chrome for every screen: status line (sync + where AI runs), body, live ticker. */
 export function Shell({ children, wide }: { children: ReactNode; wide?: boolean }) {
-  const { actions } = useSession();
+  const { actions, eink } = useSession();
   const router = useRouter();
   return (
+    <>
     <Screen wide={wide} status={<Status />} ticker={
       <TickerSlot onAck={actions.ack} onSnooze={(id) => actions.snooze(id, 15)} onWhy={(id) => router.push({ pathname: '/page/[id]', params: { id } })} />
     }>
       {children}
     </Screen>
+    <EinkRefresh enabled={eink} />
+    </>
   );
+}
+
+/** Full e-ink refresh on screen changes and when a new P5 page reaches the ticker. */
+function EinkRefresh({ enabled }: { enabled: boolean }) {
+  const path = usePathname();
+  const pages = usePages();
+  const p5 = visiblePages(pages, Date.now()).find((p) => p.priority === 5)?.id ?? '';
+  return <FlashRefresh enabled={enabled} trigger={`${path}|${p5}`} />;
 }
 
 function Status() {

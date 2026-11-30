@@ -6,6 +6,7 @@ import { Button, InkText, PagedList, dayLabel, useMinute } from '@inkpager/ink';
 import { useData } from '../src/state/session';
 import { AgendaRow } from '../src/views/rows';
 import { Shell } from '../src/views/shell';
+import { usePageKeys } from '../src/eink/keys';
 
 type Row = { key: string; day: string } | { key: string; e: Entry };
 
@@ -13,6 +14,7 @@ type Row = { key: string; day: string } | { key: string; e: Entry };
 export default function AgendaScreen() {
   const { entries, settings } = useData();
   const router = useRouter();
+  const keys = usePageKeys();
   const now = useMinute();
   const rows = useMemo(() => {
     const out: Row[] = [];
@@ -32,7 +34,7 @@ export default function AgendaScreen() {
         <InkText bold>AGENDA · 7 DAYS</InkText>
         <Button small label="BACK" onPress={() => router.back()} />
       </View>
-      <PagedList items={rows} perPage={14} keyOf={(r) => r.key} empty="Nothing in the next 7 days."
+      <PagedList keys={keys} items={rows} perPage={14} keyOf={(r) => r.key} empty="Nothing in the next 7 days."
         render={(r) => ('day' in r ? <InkText bold inverse> {r.day} </InkText> : <AgendaRow e={r.e} tz={settings.tz} now={now} />)} />
     </Shell>
   );

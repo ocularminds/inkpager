@@ -5,12 +5,14 @@ import { Button, ButtonRow, InkText, PagedList } from '@inkpager/ink';
 import { useData, useSession } from '../src/state/session';
 import { Field } from '../src/views/fields';
 import { Shell } from '../src/views/shell';
+import { usePageKeys } from '../src/eink/keys';
 
 /** Contacts and VIPs. VIP senders are raised to at least P4 by the policy (unless muted). */
 export default function ContactsScreen() {
   const { contacts } = useData();
   const { actions } = useSession();
   const router = useRouter();
+  const keys = usePageKeys();
   const [name, setName] = useState('');
   const [emails, setEmails] = useState('');
   const [vip, setVip] = useState(true);
@@ -28,7 +30,7 @@ export default function ContactsScreen() {
           <InkText bold>CONTACTS ({contacts.length})</InkText>
           <Button small label="BACK" onPress={() => router.back()} />
         </View>
-        <PagedList items={sorted} perPage={6} keyOf={(c) => c.id} empty="No contacts yet." render={(c) => (
+        <PagedList keys={keys} items={sorted} perPage={6} keyOf={(c) => c.id} empty="No contacts yet." render={(c) => (
           <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
             <View style={{ flex: 1 }}><InkText line>{c.name}{c.handles.email.length ? ` · ${c.handles.email[0]}` : ''}</InkText></View>
             <Button small label="VIP" selected={c.vip} onPress={() => actions.saveContact({ name: c.name, vip: !c.vip }, c)} />

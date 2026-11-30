@@ -6,6 +6,7 @@ import { queries, watch } from '@inkpager/core/store';
 import { Button, ButtonRow, InkText, PagedList, ago, useMinute } from '@inkpager/ink';
 import { useSession } from '../src/state/session';
 import { Shell } from '../src/views/shell';
+import { usePageKeys } from '../src/eink/keys';
 
 const where = (p: Page) => (p.triage.mode === 'on_device' ? 'ON-DEVICE' : p.triage.mode === 'cloud' ? 'CLOUD' : p.triage.by.toUpperCase());
 
@@ -13,6 +14,7 @@ const where = (p: Page) => (p.triage.mode === 'on_device' ? 'ON-DEVICE' : p.tria
 export default function LogScreen() {
   const { db, user, actions } = useSession();
   const router = useRouter();
+  const keys = usePageKeys();
   const now = useMinute();
   const [pages, setPages] = useState<Page[]>([]);
   useEffect(() => watch(db, user.uid, 'pages', queries.recentPages(db), (l) => setPages(l.items)), [db, user.uid]);
@@ -23,7 +25,7 @@ export default function LogScreen() {
           <InkText bold>TRIAGE LOG ({pages.length})</InkText>
           <Button small label="BACK" onPress={() => router.back()} />
         </View>
-        <PagedList items={pages} perPage={4} keyOf={(p) => p.id} empty="No pages yet." render={(p) => (
+        <PagedList keys={keys} items={pages} perPage={4} keyOf={(p) => p.id} empty="No pages yet." render={(p) => (
           <View style={{ borderBottomWidth: 1, borderStyle: 'dotted', paddingVertical: 4, gap: 2 }}>
             <InkText line bold>P{p.priority} {p.headline}</InkText>
             <InkText line>{where(p)} · {p.state.toUpperCase()} · {ago(p.createdAt, now)} ago</InkText>
