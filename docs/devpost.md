@@ -95,8 +95,8 @@ own, and the cloud is only a fallback, kept to the content you created yourself.
 
 ## Accomplishments that we're proud of
 
-- The same capture gets enriched on-device on three very different runtimes through one SDK family, and the WHY screen
-  shows which one did it.
+- One prompt contract drives three very different on-device runtimes (Chrome Prompt API, AICore, Foundation Models)
+  through one SDK family, and the WHY screen shows where each page's inference ran.
 - A device with **no** local model still gets on-device triage by borrowing it from your other devices.
 - The product is calm: an e-ink-first design where AI decides *less* noise, not more.
 - A live web app, a working Chrome extension, an iOS TestFlight build and green CI.
@@ -109,7 +109,8 @@ deterministic policy layer around a small on-device model turned out to be more 
 
 ## What's next for InkPager
 
-Verify Gemini Nano 4 on an AICore Android phone and Apple Intelligence on a newer iPhone, run two weeks of dogfooding (a
+Verify the on-device paths on real hardware (we had no AICore Android phone, and our iPhone 14 Pro lacks Apple
+Intelligence; the cloud fallback is verified in production), compile and ship the Android build to Play internal testing, run two weeks of dogfooding (a
 median of 3 or fewer buzzes per day, zero missed P5), add a native macOS menu-bar ticker with Foundation Models, and add
 voice capture.
 
